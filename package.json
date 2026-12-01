@@ -72,7 +72,7 @@
             "cacache>glob": "14.0.3",
             "ignore-walk>minimatch": "11.0.4",
             "jest-config>glob": "14.0.3",
-            "jest-runtime>glob": "14.0.3",
+            "jest-runtime>glob": "14.0.6",
             "lerna>js-yaml": "4.3.2",
             "lerna>pacote": "21.5.1",
             "lerna>tar": "7.5.22",
