@@ -64,7 +64,7 @@
             "@npmcli/arborist>minimatch": "11.0.4",
             "@npmcli/map-workspaces>glob": "14.0.3",
             "@npmcli/map-workspaces>minimatch": "11.0.4",
-            "@npmcli/package-json>glob": "14.0.3",
+            "@npmcli/package-json>glob": "14.0.6",
             "@nx/devkit>minimatch": "11.0.4",
             "@tufjs/models>minimatch": "11.0.4",
             "@typescript-eslint/typescript-estree>minimatch": "11.0.4",
