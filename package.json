@@ -62,7 +62,7 @@
             "@istanbuljs/load-nyc-config>js-yaml": "4.3.2",
             "@jest/reporters>glob": "14.0.3",
             "@npmcli/arborist>minimatch": "11.0.4",
-            "@npmcli/map-workspaces>glob": "14.0.3",
+            "@npmcli/map-workspaces>glob": "14.0.6",
             "@npmcli/map-workspaces>minimatch": "11.0.4",
             "@npmcli/package-json>glob": "14.0.3",
             "@nx/devkit>minimatch": "11.0.4",
