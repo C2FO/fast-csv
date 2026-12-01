@@ -89,7 +89,7 @@
             "serialize-javascript": "7.1.4",
             "stylehacks>postcss-selector-parser": "7.1.6",
             "test-exclude>glob": "14.0.3",
-            "test-exclude>minimatch": "11.0.4",
+            "test-exclude>minimatch": "11.0.7",
             "uuid": "14.0.2"
         }
     }
