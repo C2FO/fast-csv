@@ -74,7 +74,7 @@
             "jest-config>glob": "14.0.7",
             "jest-runtime>glob": "14.0.7",
             "lerna>js-yaml": "4.3.2",
-            "lerna>pacote": "21.5.1",
+            "lerna>pacote": "21.5.3",
             "lerna>tar": "7.5.22",
             "node-gyp>tar": "7.5.22",
             "pacote>tar": "7.5.22",
