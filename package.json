@@ -75,7 +75,7 @@
             "jest-runtime>glob": "14.0.7",
             "lerna>js-yaml": "4.3.2",
             "lerna>pacote": "21.5.1",
-            "lerna>tar": "7.5.22",
+            "lerna>tar": "8.0.2",
             "node-gyp>tar": "7.5.22",
             "pacote>tar": "7.5.22",
             "nx>axios": "1.20.0",
