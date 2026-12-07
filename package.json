@@ -77,7 +77,7 @@
             "lerna>pacote": "21.5.1",
             "lerna>tar": "7.5.22",
             "node-gyp>tar": "7.5.22",
-            "pacote>tar": "7.5.22",
+            "pacote>tar": "8.0.2",
             "nx>axios": "1.20.0",
             "nx>brace-expansion": "5.0.12",
             "nx>follow-redirects": "1.16.2",
