@@ -76,7 +76,7 @@
             "lerna>js-yaml": "4.3.2",
             "lerna>pacote": "21.5.1",
             "lerna>tar": "7.5.22",
-            "node-gyp>tar": "7.5.22",
+            "node-gyp>tar": "8.0.2",
             "pacote>tar": "7.5.22",
             "nx>axios": "1.20.0",
             "nx>brace-expansion": "5.0.12",
