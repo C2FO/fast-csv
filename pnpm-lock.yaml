@@ -33,7 +33,7 @@ overrides:
   postcss-calc>postcss-selector-parser: 7.1.7
   postcss-discard-unused>postcss-selector-parser: 7.1.6
   postcss-merge-rules>postcss-selector-parser: 7.1.6
-  postcss-minify-selectors>postcss-selector-parser: 7.1.6
+  postcss-minify-selectors>postcss-selector-parser: 7.2.1
   postcss-unique-selectors>postcss-selector-parser: 7.1.6
   serialize-javascript: 7.1.4
   sockjs>faye-websocket: 0.12.0
@@ -7066,6 +7066,10 @@ packages:
 
   postcss-selector-parser@7.1.7:
     resolution: {integrity: sha512-wWBro/7hJ40ye6TPiXkUQoXKCw23xSsjriUvqd7Uls9Sso3oLiON1flc18cCdnjgCRXw4fBVqUJJeOdDTh3P3g==}
+    engines: {node: '>=4'}
+
+  postcss-selector-parser@7.2.1:
+    resolution: {integrity: sha512-GwxlMgTTXwIom+ebC7an3k6RaJDwklRQQnfiXsLPGicu8FYV/k/+1/9YY2OU2+r938H2t4X0TDxoif+HP2rjzQ==}
     engines: {node: '>=4'}
 
   postcss-sort-media-queries@5.2.0:
@@ -17571,7 +17575,7 @@ snapshots:
   postcss-minify-selectors@6.0.4(postcss@8.5.26):
     dependencies:
       postcss: 8.5.26
-      postcss-selector-parser: 7.1.6
+      postcss-selector-parser: 7.2.1
 
   postcss-modules-extract-imports@3.1.0(postcss@8.5.26):
     dependencies:
@@ -17783,6 +17787,10 @@ snapshots:
   postcss-selector-parser@7.1.7:
     dependencies:
       cssesc: 3.0.0
+      util-deprecate: 1.0.2
+
+  postcss-selector-parser@7.2.1:
+    dependencies:
       util-deprecate: 1.0.2
 
   postcss-sort-media-queries@5.2.0(postcss@8.5.26):
