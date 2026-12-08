@@ -10,7 +10,7 @@ overrides:
   '@jest/reporters>glob': 14.0.7
   '@npmcli/arborist>minimatch': 11.0.9
   '@npmcli/map-workspaces>glob': 14.0.7
-  '@npmcli/map-workspaces>minimatch': 11.0.9
+  '@npmcli/map-workspaces>minimatch': 11.0.10
   '@npmcli/package-json>glob': 14.0.7
   '@nx/devkit>minimatch': 11.0.9
   '@tufjs/models>minimatch': 11.0.9
@@ -6185,6 +6185,10 @@ packages:
   minimalistic-assert@1.0.1:
     resolution: {integrity: sha512-UtJcAD4yEaGtjPezWuO9wC4nwUnVH/8/Im3yEHQP4b67cXlD/Qr9hdITCU1xDbSEXg2XKNaP8jsReV7vQd00/A==}
 
+  minimatch@11.0.10:
+    resolution: {integrity: sha512-L3/cjhQ5E6lft0VCp/2mO3Ic74RnutKy3rz7iGwp/6w1hKcO262g2rbfacFyw6eBig5OdI0nu5PpuA0/WQs9Tw==}
+    engines: {node: 20 || >=22}
+
   minimatch@11.0.9:
     resolution: {integrity: sha512-KCFkfyjqerNlSstjlhIGNXIKZGA/6O4V4RlhZ+Dsr621SPPw0mzlypE9D9ZOoPiVefHID+j7/XuMMlqfD/F60Q==}
     engines: {node: 20 || >=22}
@@ -11712,7 +11716,7 @@ snapshots:
       '@npmcli/name-from-folder': 4.0.0
       '@npmcli/package-json': 7.0.2
       glob: 14.0.7
-      minimatch: 11.0.9
+      minimatch: 11.0.10
 
   '@npmcli/metavuln-calculator@9.0.3':
     dependencies:
@@ -16689,6 +16693,11 @@ snapshots:
       webpack: 5.106.2(clean-css@5.3.3)(cssnano@6.1.2(postcss@8.5.26))(html-minifier-terser@7.2.0)(postcss@8.5.26)
 
   minimalistic-assert@1.0.1: {}
+
+  minimatch@11.0.10:
+    dependencies:
+      '@isaacs/nonrecursive-glob-match': 1.1.0
+      brace-expansion: 5.0.12
 
   minimatch@11.0.9:
     dependencies:
