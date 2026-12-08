@@ -63,7 +63,7 @@
             "@jest/reporters>glob": "14.0.7",
             "@npmcli/arborist>minimatch": "11.0.9",
             "@npmcli/map-workspaces>glob": "14.0.7",
-            "@npmcli/map-workspaces>minimatch": "11.0.9",
+            "@npmcli/map-workspaces>minimatch": "11.0.10",
             "@npmcli/package-json>glob": "14.0.7",
             "@nx/devkit>minimatch": "11.0.9",
             "@tufjs/models>minimatch": "11.0.9",
