@@ -90,7 +90,7 @@
             "postcss-unique-selectors>postcss-selector-parser": "7.1.6",
             "serialize-javascript": "7.1.4",
             "sockjs>faye-websocket": "0.12.0",
-            "sockjs>websocket-driver": "0.8.2",
+            "sockjs>websocket-driver": "0.8.3",
             "stylehacks>postcss-selector-parser": "7.1.6",
             "test-exclude>glob": "14.0.7",
             "test-exclude>minimatch": "11.0.9",
