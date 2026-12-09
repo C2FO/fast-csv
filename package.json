@@ -93,7 +93,7 @@
             "sockjs>websocket-driver": "0.8.2",
             "stylehacks>postcss-selector-parser": "7.1.6",
             "test-exclude>glob": "14.0.7",
-            "test-exclude>minimatch": "11.0.9",
+            "test-exclude>minimatch": "11.0.10",
             "uuid": "14.0.2"
         }
     }
