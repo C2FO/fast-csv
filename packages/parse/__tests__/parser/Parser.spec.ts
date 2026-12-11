@@ -19,6 +19,32 @@ describe('Parser', () => {
         });
     });
 
+    it('should keep a BOM that starts the last row when there is no final new line', () => {
+        const myParser = createParser({ delimiter: ',' });
+        const parsedData = parse('a\n\ufeffb', true, myParser);
+        expect(parsedData).toEqual({
+            line: '\ufeffb',
+            rows: [['a']],
+        });
+        expect(parse(parsedData.line, false, myParser)).toEqual({
+            line: '',
+            rows: [['\ufeffb']],
+        });
+    });
+
+    it('should only strip the first BOM when the text starts with two BOMs', () => {
+        const myParser = createParser({ delimiter: ',' });
+        const parsedData = parse('\ufeff\ufeffa', true, myParser);
+        expect(parsedData).toEqual({
+            line: '\ufeffa',
+            rows: [],
+        });
+        expect(parse(parsedData.line, false, myParser)).toEqual({
+            line: '',
+            rows: [['\ufeffa']],
+        });
+    });
+
     describe('with \\n', () => {
         describe('unescaped data', () => {
             it('should parse a block of CSV text', () => {
