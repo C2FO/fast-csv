@@ -45,7 +45,7 @@ If your field could contain a delimiter then you may end up with extra columns
 
 **Type**: `string` **Default**: `'"'`
 
-The character to use when escaping a value that is `quoted` and contains a `quote` character that is not the end of the field. [Example](./examples.mdx#alternate-escape)
+The character used to escape an embedded quote. When `escape` differs from `quote`, the formatter also doubles each literal escape character inside quoted fields. [Example](./examples.mdx#alternate-escape)
 
 `i.e`: `First,"Name"' => '"First,""Name"""`
 
