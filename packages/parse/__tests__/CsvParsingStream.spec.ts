@@ -51,6 +51,17 @@ describe('CsvParserStream', () => {
         return new CsvParserStream(new ParserOptions(args));
     };
 
+    it.each(['\n', ''])('preserves headers when a comment ends at a chunk boundary before %j', async (lf) => {
+        const stream = createParserStream({ headers: true, comment: '#' });
+        stream.write('# export\r');
+        stream.end(lf + 'id,name\r\n1,Ada\r\n');
+        const rows = [];
+        for await (const row of stream) {
+            rows.push(row);
+        }
+        expect(rows).toEqual([{ id: '1', name: 'Ada' }]);
+    });
+
     const expectErrorEvent = <I extends Row, O extends Row>(
         stream: CsvParserStream<I, O>,
         message: string,
