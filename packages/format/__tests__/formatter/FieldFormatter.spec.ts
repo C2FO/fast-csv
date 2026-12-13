@@ -34,6 +34,12 @@ describe('FieldFormatter', () => {
                 expect(formatter.format('hea|der', 0, true)).toBe('"hea|der"');
             });
 
+            it('should quote the field if it contains a hyphen row delimiter', () => {
+                const formatter = createFormatter({ rowDelimiter: '-' });
+                expect(formatter.format('hea-der', 0, true)).toBe('"hea-der"');
+                expect(formatter.format('header', 0, true)).toBe('header');
+            });
+
             it('should quote the field and if it contains a CR', () => {
                 // set row delimiter to something else to ensure it will still quote
                 const formatter = createFormatter({ rowDelimiter: '#' });
