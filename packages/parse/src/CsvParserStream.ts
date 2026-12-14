@@ -18,6 +18,12 @@ export class CsvParserStream<I extends Row, O extends Row> extends Transform {
 
     private lines = '';
 
+    // Length of `lines` after the last parse that returned no rows, or 0 when that parse made progress.
+    private stalledLength = 0;
+
+    // Whether `lines` contains the quote character.
+    private linesHaveQuote = false;
+
     private rowCount = 0;
 
     private parsedRowCount = 0;
@@ -79,8 +85,14 @@ export class CsvParserStream<I extends Row, O extends Row> extends Transform {
         const wrappedCallback = CsvParserStream.wrapDoneCallback(done);
         try {
             const { lines } = this;
-            const newLine = lines + this.decoder.write(data);
+            const chunk = this.decoder.write(data);
+            const newLine = lines + chunk;
+            if (this.shouldDeferParse(lines, chunk, newLine)) {
+                this.lines = newLine;
+                return wrappedCallback();
+            }
             const rows = this.parse(newLine, true);
+            this.stalledLength = rows.length === 0 ? this.lines.length : 0;
             return this.processRows(rows, wrappedCallback);
         } catch (e) {
             return wrappedCallback(e);
@@ -108,7 +120,33 @@ export class CsvParserStream<I extends Row, O extends Row> extends Transform {
         }
         const { line, rows } = this.parser.parse(data, hasMoreData);
         this.lines = line;
+        const { quote } = this.parserOptions;
+        this.linesHaveQuote = quote !== null && line.includes(quote);
         return rows;
+    }
+
+    // `lines` holds the start of a row that could not be completed yet. The parser always starts over from the
+    // beginning of the text it is given, so parsing `lines` again on every chunk costs time quadratic in the size of
+    // an unfinished row. Skip the parse when it cannot produce a row, and back off when it is unlikely to.
+    private shouldDeferParse(lines: string, chunk: string, newLine: string): boolean {
+        if (!lines) {
+            return false;
+        }
+        const { quote } = this.parserOptions;
+        this.linesHaveQuote = this.linesHaveQuote || (quote !== null && chunk.includes(quote));
+        // A row only ends at a row delimiter. With none in the new text, and no CR at the end of the old text waiting
+        // for a LF, parsing again gives the same result, so wait for more data.
+        if (!/[\r\n]/.test(chunk) && !lines.endsWith('\r')) {
+            return true;
+        }
+        // Without a quote in the pending text the line break ends the row, so parse now.
+        if (!this.linesHaveQuote || this.stalledLength === 0) {
+            return false;
+        }
+        // The line break may be inside a quoted field. Parse again only once the pending text has doubled since
+        // the last parse that returned no rows, which keeps the total work linear. Rows still come out in order,
+        // and _flush parses whatever is left.
+        return newLine.length < 2 * this.stalledLength;
     }
 
     private processRows(rows: string[][], cb: TransformCallback): void {
