@@ -3,6 +3,12 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [6.2.0](https://github.com/C2FO/fast-csv/compare/v6.1.1...v6.2.0) (2026-12-15)
+
+### Features
+
+- **deps:** support node 26 in engines on 6.x ([#1352](https://github.com/C2FO/fast-csv/issues/1352)) ([5852857](https://github.com/C2FO/fast-csv/commit/5852857cc125a057904a3ac88c978ec68061c3cd)), closes [#1349](https://github.com/C2FO/fast-csv/issues/1349)
+
 # [6.1.0](https://github.com/C2FO/fast-csv/compare/v6.0.0...v6.1.0) (2026-12-15)
 
 ### Features
