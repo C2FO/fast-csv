@@ -1,5 +1,6 @@
 import { ColumnFormatter } from './ColumnFormatter';
 import { ParserOptions } from '../../ParserOptions';
+import { formatParsePreview } from '../../parsePreview';
 import { Scanner } from '../Scanner';
 import { Token } from '../Token';
 
@@ -33,7 +34,7 @@ export class QuotedColumnParser {
                 throw new Error(
                     `Parse Error: missing closing: '${
                         this.parserOptions.quote || ''
-                    }' in line: at '${scanner.lineFromCursor.replace(/[\r\n]/g, "\\n'")}'`,
+                    }' in line: at '${formatParsePreview(scanner.lineFromCursor)}'`,
                 );
             }
             return null;
@@ -96,7 +97,7 @@ export class QuotedColumnParser {
             if (!(isNextTokenADelimiter || isNextTokenARowDelimiter)) {
                 // if the final quote was NOT followed by a column (,) or row(\n) delimiter then its a bad column
                 // tldr: only part of the column was quoted
-                const linePreview = scanner.lineFromCursor.substr(0, 10).replace(/[\r\n]/g, "\\n'");
+                const linePreview = formatParsePreview(scanner.lineFromCursor);
                 throw new Error(
                     `Parse Error: expected: '${parserOptions.escapedDelimiter}' OR new line got: '${nextNonSpaceToken.token}'. at '${linePreview}'`,
                 );

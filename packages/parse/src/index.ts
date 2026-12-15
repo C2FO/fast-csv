@@ -6,7 +6,7 @@ import { Row } from './types';
 
 export * from './types';
 export { CsvParserStream } from './CsvParserStream';
-export { ParserOptions, ParserOptionsArgs } from './ParserOptions';
+export { DEFAULT_MAX_BUFFERED_BYTES, ParserOptions, ParserOptionsArgs } from './ParserOptions';
 
 export const parse = <I extends Row, O extends Row>(args?: ParserOptionsArgs): CsvParserStream<I, O> => {
     return new CsvParserStream(new ParserOptions(args));
