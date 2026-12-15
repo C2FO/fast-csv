@@ -4,7 +4,7 @@
     "command": {
         "version": {
             "message": "chore(release): publish %s",
-            "allowBranch": "main",
+            "allowBranch": ["main", "release/5.0.x"],
             "exact": true,
             "createRelease": "github",
             "conventionalCommits": true
