@@ -1,6 +1,6 @@
 {
     "name": "fast-csv",
-    "version": "5.1.0",
+    "version": "5.1.1",
     "description": "CSV parser and writer",
     "main": "./build/src/index.js",
     "types": "./build/src/index.d.ts",
@@ -37,7 +37,7 @@
         "node": ">=20.0.0"
     },
     "dependencies": {
-        "@fast-csv/format": "5.1.0",
+        "@fast-csv/format": "5.1.1",
         "@fast-csv/parse": "5.0.9"
     }
 }

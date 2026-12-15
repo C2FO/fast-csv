@@ -3,6 +3,12 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [5.1.1](https://github.com/C2FO/fast-csv/compare/v5.1.0...v5.1.1) (2026-12-15)
+
+### Bug Fixes
+
+- **format:** stop spurious quoting for pipe and multi-char delimiters ([#1351](https://github.com/C2FO/fast-csv/issues/1351)) ([1ac0c3e](https://github.com/C2FO/fast-csv/commit/1ac0c3e583c22db177fb9b990816d467bc523df6)), closes [#787](https://github.com/C2FO/fast-csv/issues/787) [#787](https://github.com/C2FO/fast-csv/issues/787) [#1253](https://github.com/C2FO/fast-csv/issues/1253) [#1318](https://github.com/C2FO/fast-csv/issues/1318)
+
 # [5.1.0](https://github.com/C2FO/fast-csv/compare/v5.0.9...v5.1.0) (2026-12-15)
 
 ### Bug Fixes

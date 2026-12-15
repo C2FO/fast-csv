@@ -3,6 +3,10 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [5.1.1](https://github.com/C2FO/fast-csv/compare/v5.1.0...v5.1.1) (2026-12-15)
+
+**Note:** Version bump only for package @fast-csv/format-js-examples
+
 # [5.1.0](https://github.com/C2FO/fast-csv/compare/v5.0.9...v5.1.0) (2026-12-15)
 
 ### Bug Fixes
