@@ -55,7 +55,7 @@ The character to use when escaping a value that is `quoted` and contains a `quot
 
 When `true`, string values that start with characters spreadsheet programs treat as formulas (`=`, `+`, `-`, `@`, tab, carriage return, and common fullwidth Unicode equivalents) are prefixed with a leading single quote (`'`) before quoting runs. This reduces [CSV / formula injection](https://owasp.org/www-community/attacks/CSV_Injection) risk when end users open generated files in Excel or similar tools.
 
-Only string values are prefixed; numbers (e.g. `-5`) are written as-is. Headers are guarded too. Note that the leading `'` is kept as literal data by most CSV consumers, so a negative-number *string* such as `"-5"` will also be prefixed.
+Only string values are prefixed; numbers (e.g. `-5`) are written as-is. Headers are guarded too. Note that the leading `'` is kept as literal data by most CSV consumers, so a negative-number _string_ such as `"-5"` will also be prefixed.
 
 This option is **opt-in** and off by default; sanitizing exported data remains the application's responsibility. The behavior aligns with [node-csv `escape_formulas`](https://github.com/adaltas/node-csv/pull/387).
 
