@@ -3,6 +3,12 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [6.0.0](https://github.com/C2FO/fast-csv/compare/v5.0.8...v6.0.0) (2026-12-15)
+
+### Bug Fixes
+
+- **security:** cap parse buffer, truncate errors, fix format escape ([e97a59c](https://github.com/C2FO/fast-csv/commit/e97a59cca0c5844d039efd7282658da792acb356))
+
 ## [5.0.8](https://github.com/C2FO/fast-csv/compare/v5.0.7...v5.0.8) (2026-10-05)
 
 **Note:** Version bump only for package @fast-csv/format

@@ -3,6 +3,14 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [6.0.0](https://github.com/C2FO/fast-csv/compare/v5.0.8...v6.0.0) (2026-12-15)
+
+### Bug Fixes
+
+- **deps:** update jest monorepo to v30.5.2 ([#1292](https://github.com/C2FO/fast-csv/issues/1292)) ([465595e](https://github.com/C2FO/fast-csv/commit/465595ef094742116a35d6ccad3ffe0bf3c4eddf))
+- **parse:** stop re-parsing an unfinished row on every chunk ([2a349e3](https://github.com/C2FO/fast-csv/commit/2a349e3c2d090eeb3152e3c315048d759223b652))
+- **security:** cap parse buffer, truncate errors, fix format escape ([e97a59c](https://github.com/C2FO/fast-csv/commit/e97a59cca0c5844d039efd7282658da792acb356))
+
 ## [5.0.8](https://github.com/C2FO/fast-csv/compare/v5.0.7...v5.0.8) (2026-10-05)
 
 **Note:** Version bump only for package fast-csv
