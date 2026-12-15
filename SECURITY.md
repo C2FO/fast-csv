@@ -4,11 +4,11 @@ This policy covers `fast-csv`, `@fast-csv/parse`, and `@fast-csv/format`.
 
 ## Supported Versions
 
-| Version | Supported          | Node.js (`engines`)   |
-| ------- | ------------------ | --------------------- |
+| Version | Supported          | Node.js (`engines`)    |
+| ------- | ------------------ | ---------------------- |
 | 6.x     | :white_check_mark: | `^22.0.0 \|\| ^24.0.0` |
-| 5.x     | :white_check_mark: | `>=20.0.0`            |
-| < 5.0   | :x:                |                       |
+| 5.x     | :white_check_mark: | `>=20.0.0`             |
+| < 5.0   | :x:                |                        |
 
 Security fixes ship as **patch** releases on the supported line you use (for example **5.0.9** on 5.x, **6.0.0** on 6.x), matching each package's `engines` field.
 

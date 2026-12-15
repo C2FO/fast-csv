@@ -1,5 +1,5 @@
-import { format } from '../../src';
-import { parseString } from '../../../parse/src';
+import { format } from '@fast-csv/format';
+import { parseString } from '@fast-csv/parse';
 
 // Deterministic PRNG so failures are reproducible.
 const mulberry32 = (seed: number) => {
