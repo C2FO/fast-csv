@@ -4,12 +4,15 @@ This policy covers `fast-csv`, `@fast-csv/parse`, and `@fast-csv/format`.
 
 ## Supported Versions
 
-| Version | Supported          |
-| ------- | ------------------ |
-| 5.x     | :white_check_mark: |
-| < 5.0   | :x:                |
+| Version | Supported          | Node.js (`engines`)   |
+| ------- | ------------------ | --------------------- |
+| 6.x     | :white_check_mark: | `^22.0.0 \|\| ^24.0.0` |
+| 5.x     | :white_check_mark: | `>=20.0.0`            |
+| < 5.0   | :x:                |                       |
 
-Fixes ship as patch releases on the latest 5.x, for the Node.js versions in each package's `engines` field.
+Security fixes ship as **patch** releases on the supported line you use (for example **5.0.9** on 5.x, **6.0.0** on 6.x), matching each package's `engines` field.
+
+Published advisories: [GHSA-5c2q-v5mr-xv2r](https://github.com/C2FO/fast-csv/security/advisories/GHSA-5c2q-v5mr-xv2r) (parse), [GHSA-3q6c-qv9x-gxgm](https://github.com/C2FO/fast-csv/security/advisories/GHSA-3q6c-qv9x-gxgm) (format).
 
 ## Reporting a Vulnerability
 
