@@ -30,7 +30,7 @@
     ],
     "packageManager": "pnpm@10.34.7",
     "engines": {
-        "node": "^22.0.0 || ^24.0.0",
+        "node": "^22.0.0 || ^24.0.0 || ^26.0.0",
         "pnpm": ">=10.34.7"
     },
     "devDependencies": {
