@@ -25,7 +25,7 @@ overrides:
   lerna>js-yaml: 4.3.2
   lerna>pacote: 21.5.1
   lerna>tar: 7.5.22
-  node-gyp>tar: 7.5.22
+  node-gyp>tar: 8.0.2
   pacote>tar: 8.0.2
   nx>axios: 1.20.0
   nx>brace-expansion: 5.0.12
@@ -16822,7 +16822,7 @@ snapshots:
       nopt: 9.0.0
       proc-log: 6.1.0
       semver: 7.7.2
-      tar: 7.5.22
+      tar: 8.0.2
       tinyglobby: 0.2.12
       undici: 6.29.1
       which: 6.0.1
