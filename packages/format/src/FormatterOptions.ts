@@ -20,6 +20,12 @@ export interface FormatterOptionsArgs<I extends Row, O extends Row> {
     writeBOM?: boolean;
     transform?: RowTransformFunction<I, O>;
     alwaysWriteHeaders?: boolean;
+    /**
+     * When true, prefix string fields that start with spreadsheet formula metacharacters
+     * (=, +, -, @, tab, CR, and common fullwidth equivalents) with a leading single quote
+     * before quoting logic runs.
+     */
+    escapeFormulas?: boolean;
 }
 
 export class FormatterOptions<I extends Row, O extends Row> {
@@ -52,6 +58,8 @@ export class FormatterOptions<I extends Row, O extends Row> {
     public readonly BOM: string = '\ufeff';
 
     public readonly alwaysWriteHeaders: boolean = false;
+
+    public readonly escapeFormulas: boolean = false;
 
     public constructor(opts: FormatterOptionsArgs<I, O> = {}) {
         Object.assign(this, opts || {});
