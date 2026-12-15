@@ -1,0 +1,9 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/jdx/jactionlint/main/schema/jactionlint-config.json
+# Gate is pedantic (plus artipacked and missing-timeout).
+# Do not change profile until `jactionlint --profile <name>` is clean.
+# Do not add a baseline to hide the gap.
+profile: pedantic
+
+rules:
+  artipacked: error
+  missing-timeout: error
