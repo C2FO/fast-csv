@@ -5,8 +5,15 @@ const parseChunks = (chunks: string[], opts: { maxBufferedBytes?: number } = {})
         const stream = new CsvParserStream<string[], string[]>(
             new ParserOptions({ maxBufferedBytes: opts.maxBufferedBytes ?? DEFAULT_MAX_BUFFERED_BYTES }),
         );
-        stream.on('data', () => {}).on('error', reject).on('end', () => resolve());
-        chunks.forEach((chunk) => stream.write(chunk));
+        stream
+            .on('data', () => {})
+            .on('error', reject)
+            .on('end', () => {
+                return resolve();
+            });
+        chunks.forEach((chunk) => {
+            return stream.write(chunk);
+        });
         stream.end();
     });
 };
@@ -14,7 +21,9 @@ const parseChunks = (chunks: string[], opts: { maxBufferedBytes?: number } = {})
 describe('buffered row security limits', () => {
     it('should reject an incomplete row that exceeds maxBufferedBytes', async () => {
         const limit = 1024;
-        const chunks = Array.from({ length: 64 }, () => 'a'.repeat(32));
+        const chunks = Array.from({ length: 64 }, () => {
+            return 'a'.repeat(32);
+        });
         await expect(parseChunks(chunks, { maxBufferedBytes: limit })).rejects.toThrow(
             /buffered row exceeds maxBufferedBytes \(1024\)/,
         );
@@ -22,9 +31,9 @@ describe('buffered row security limits', () => {
 
     it('should truncate missing-quote error messages', async () => {
         const huge = 'x'.repeat(50_000);
-        await expect(parseChunks([`"${huge}`], { maxBufferedBytes: 0 })).rejects.toMatchObject({
-            message: expect.stringMatching(/Parse Error: missing closing/),
-        });
+        await expect(parseChunks([`"${huge}`], { maxBufferedBytes: 0 })).rejects.toThrow(
+            /Parse Error: missing closing/,
+        );
         try {
             await parseChunks([`"${huge}`], { maxBufferedBytes: 0 });
         } catch (e) {
