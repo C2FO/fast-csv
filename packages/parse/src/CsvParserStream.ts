@@ -87,6 +87,7 @@ export class CsvParserStream<I extends Row, O extends Row> extends Transform {
             const { lines } = this;
             const chunk = this.decoder.write(data);
             const newLine = lines + chunk;
+            this.assertWithinBufferedLimit(newLine);
             if (this.shouldDeferParse(lines, chunk, newLine)) {
                 this.lines = newLine;
                 return wrappedCallback();
@@ -107,10 +108,22 @@ export class CsvParserStream<I extends Row, O extends Row> extends Transform {
         }
         try {
             const newLine = this.lines + this.decoder.end();
+            this.assertWithinBufferedLimit(newLine);
             const rows = this.parse(newLine, false);
             return this.processRows(rows, wrappedCallback);
         } catch (e) {
             return wrappedCallback(e);
+        }
+    }
+
+    private assertWithinBufferedLimit(buffer: string): void {
+        const { maxBufferedBytes } = this.parserOptions;
+        if (maxBufferedBytes <= 0) {
+            return;
+        }
+        const size = Buffer.byteLength(buffer, this.parserOptions.encoding);
+        if (size > maxBufferedBytes) {
+            throw new Error(`Parse Error: buffered row exceeds maxBufferedBytes (${maxBufferedBytes})`);
         }
     }
 

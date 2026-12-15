@@ -1,4 +1,4 @@
-import { ParserOptions, ParserOptionsArgs } from '../src';
+import { DEFAULT_MAX_BUFFERED_BYTES, ParserOptions, ParserOptionsArgs } from '../src';
 
 describe('ParserOptions', () => {
     const createOptions = (opts: ParserOptionsArgs = {}) => {
@@ -163,6 +163,16 @@ describe('ParserOptions', () => {
         it('should accept a boolean renameHeaders', () => {
             expect(createOptions({ renameHeaders: true }).renameHeaders).toBe(true);
             expect(createOptions({ renameHeaders: false }).renameHeaders).toBe(false);
+        });
+    });
+
+    describe('#maxBufferedBytes', () => {
+        it('should default to 4 MiB', () => {
+            expect(createOptions().maxBufferedBytes).toBe(DEFAULT_MAX_BUFFERED_BYTES);
+        });
+
+        it('should accept a custom limit', () => {
+            expect(createOptions({ maxBufferedBytes: 512 }).maxBufferedBytes).toBe(512);
         });
     });
 

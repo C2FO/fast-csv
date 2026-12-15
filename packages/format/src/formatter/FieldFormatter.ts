@@ -45,13 +45,23 @@ export class FieldFormatter<I extends Row, O extends Row> {
     }
 
     public format(field: string, fieldIndex: number, isHeader: boolean): string {
-        const preparedField = `${field ?? ''}`.replace(/\0/g, '');
+        let preparedField = `${field ?? ''}`.replace(/\0/g, '');
         const { formatterOptions } = this;
-        if (formatterOptions.quote !== '') {
-            const shouldEscape = preparedField.indexOf(formatterOptions.quote) !== -1;
-            if (shouldEscape) {
-                return this.quoteField(preparedField.replace(this.REPLACE_REGEXP, formatterOptions.escapedQuote));
+        const { quote, escape } = formatterOptions;
+        let mustQuote = false;
+        if (quote !== '') {
+            if (preparedField.indexOf(quote) !== -1) {
+                preparedField = preparedField.replace(this.REPLACE_REGEXP, formatterOptions.escapedQuote);
+                mustQuote = true;
             }
+        }
+        if (escape !== quote && preparedField.indexOf(escape) !== -1) {
+            const escapeRegexp = new RegExp(escapeRegExp(escape), 'g');
+            preparedField = preparedField.replace(escapeRegexp, `${escape}${escape}`);
+            mustQuote = true;
+        }
+        if (mustQuote) {
+            return this.quoteField(preparedField);
         }
         const hasEscapeCharacters = preparedField.search(this.ESCAPE_REGEXP) !== -1;
         if (hasEscapeCharacters || this.shouldQuote(fieldIndex, isHeader)) {
