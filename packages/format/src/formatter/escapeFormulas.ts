@@ -8,7 +8,6 @@ export const prefixFieldIfFormulaInjectionRisk = (value: string): string => {
     }
     switch (value[0]) {
         case '-':
-            return `'${value}`;
         case '=':
         case '+':
         case '@':
