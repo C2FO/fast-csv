@@ -12,8 +12,8 @@
         "compile": "tsc"
     },
     "dependencies": {
-        "@fast-csv/parse": "5.0.8",
-        "example-runner": "5.0.8",
+        "@fast-csv/parse": "workspace:*",
+        "example-runner": "workspace:*",
         "typescript": "5.9.3"
     }
 }
