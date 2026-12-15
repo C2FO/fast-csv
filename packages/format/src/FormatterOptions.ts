@@ -22,7 +22,7 @@ export interface FormatterOptionsArgs<I extends Row, O extends Row> {
     alwaysWriteHeaders?: boolean;
     /**
      * When true, prefix string fields that start with spreadsheet formula metacharacters
-     * (=, +, -, @, tab, CR, and common fullwidth equivalents) with a leading single quote
+     * (=, +, -, \@, tab, CR, and common fullwidth equivalents) with a leading single quote
      * before quoting logic runs.
      */
     escapeFormulas?: boolean;
