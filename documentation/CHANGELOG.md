@@ -3,6 +3,18 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [5.1.0](https://github.com/C2FO/fast-csv/compare/v5.0.9...v5.1.0) (2026-12-15)
+
+### Bug Fixes
+
+- **ci:** move escapeFormulas fuzz test to fast-csv package, fix prettier ([96b77ae](https://github.com/C2FO/fast-csv/commit/96b77aea8d0d745ba3d64c5f7dc7d90b77deb8b6))
+- **format:** guard non-numeric stringifiables, header test, safer docs example ([d8f9de0](https://github.com/C2FO/fast-csv/commit/d8f9de0fb355d5b2365bf474410df6a210c1fbd3))
+- **format:** only escape string fields for escapeFormulas; add fuzz tests ([833226b](https://github.com/C2FO/fast-csv/commit/833226b738ce18d7e5fae9a6f5e02ef6703c671b))
+
+### Features
+
+- **format:** add opt-in escapeFormulas spreadsheet guard ([a8abb9c](https://github.com/C2FO/fast-csv/commit/a8abb9c9e93e3833c93ad759b8daa64d2c38a289))
+
 ## [5.0.8](https://github.com/C2FO/fast-csv/compare/v5.0.7...v5.0.8) (2026-10-05)
 
 **Note:** Version bump only for package @fast-csv/docs
