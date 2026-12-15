@@ -3,12 +3,12 @@
 # Docs: https://gh.io/actions-lockfile
 version: 'v0.0.3'
 workflows:
-    '.github/workflows/actionlint.yml':
-        - 'actions/checkout@v7.0.1'
-        - 'reviewdog/action-actionlint@v1.85.1'
     '.github/workflows/dependency-review.yml':
         - 'actions/checkout@v7.0.1'
         - 'actions/dependency-review-action@v5.0.0'
+    '.github/workflows/jactionlint.yml':
+        - 'actions/checkout@v7.0.1'
+        - 'jdx/jactionlint@v2.6.0'
     '.github/workflows/scorecard.yml':
         - 'actions/checkout@v7.0.1'
         - 'github/codeql-action@v4.39.1'
@@ -39,11 +39,23 @@ dependencies:
         commit: 'sha1-8d6379e14d29928660c4ba802d8e85393440b329'
         owner_id: 16691566
         repo_id: 200696780
+    'github/codeql-action@2892aa5e19bbd11bc0cff5427e3b750a04d9e3c2':
+        ref: 'v4.38.2'
+        commit: 'sha1-2892aa5e19bbd11bc0cff5427e3b750a04d9e3c2'
+        owner_id: 9919
+        repo_id: 259445878
     'github/codeql-action@v4.39.1':
         ref: 'v4.39.1'
         commit: 'sha1-9b3254085494b55a0f7c4c2b3d2d52cc712ce370'
         owner_id: 9919
         repo_id: 259445878
+    'jdx/jactionlint@v2.6.0':
+        ref: 'v2.6.0'
+        commit: 'sha1-72c00452809bcca05b8bc12acdcf15dd7a9c1c5e'
+        owner_id: 216188
+        repo_id: 1404951382
+        uses:
+            - 'github/codeql-action@2892aa5e19bbd11bc0cff5427e3b750a04d9e3c2'
     'ossf/scorecard-action@v2.5.0':
         ref: 'v2.5.0'
         commit: 'sha1-fa7117db83c52d787ae5a89f350999701505d78e'
@@ -54,8 +66,3 @@ dependencies:
         commit: 'sha1-0977fd99725f1db4007ccb2928dbb4e90d06cc86'
         owner_id: 21320719
         repo_id: 262289747
-    'reviewdog/action-actionlint@v1.85.1':
-        ref: 'v1.85.1'
-        commit: 'sha1-63472f129a96809089d4399247e62e489ab2d3ec'
-        owner_id: 48765237
-        repo_id: 385059686
