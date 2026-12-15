@@ -47,7 +47,8 @@ export class FieldFormatter<I extends Row, O extends Row> {
 
     public format(field: string, fieldIndex: number, isHeader: boolean): string {
         let preparedField = `${field ?? ''}`.replace(/\0/g, '');
-        if (this.formatterOptions.escapeFormulas) {
+        // only guard strings: numbers (e.g. -5) are legitimate data, not formulas
+        if (this.formatterOptions.escapeFormulas && typeof field === 'string') {
             preparedField = prefixFieldIfFormulaInjectionRisk(preparedField);
         }
         const { formatterOptions } = this;
