@@ -2,36 +2,45 @@ name: Test
 
 on:
   push:
-    branches: # Array of patterns that match refs/heads
-      - main # Push events on main branch
-  pull_request: # Specify a second event with pattern matching
+    branches:
+      - main
+  pull_request:
+
 env:
   CI: true
 
-permissions:
-  contents: read
-  actions: read
-  checks: write
+permissions: {}
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
 
 jobs:
   unit:
-    runs-on: ubuntu-latest
+    name: Unit tests
+    runs-on: ubuntu-24.04
     timeout-minutes: 30
+    permissions:
+      contents: read
+      # Read workflow metadata for pnpm/action-setup and setup-node cache
+      actions: read
+      # Coveralls parallel build reporting
+      checks: write
     strategy:
       fail-fast: false
       matrix:
         node-version: [22.x, 24.x]
+    defaults:
+      run:
+        shell: bash
     steps:
-      # https://github.com/actions/checkout/releases/tag/v7.0.1
       - uses: actions/checkout@v7.0.1
       - name: Setup pnpm
-        # https://github.com/pnpm/action-setup/releases/tag/v6.0.10
         uses: pnpm/action-setup@v6.0.10
         with:
           version: 10.34.7
           run_install: false
       - name: Use Node.js ${{ matrix.node-version }}
-        # https://github.com/actions/setup-node/releases/tag/v7.0.0
         uses: actions/setup-node@v7.0.0
         with:
           node-version: ${{ matrix.node-version }}
@@ -45,8 +54,6 @@ jobs:
       - run: pnpm run examples
       - run: pnpm run benchmarks
       - name: Coveralls GitHub Action
-        # Per Actions best practices, SHA is the safest for third party actions
-        # https://github.com/coverallsapp/github-action/releases/tag/v2.3.8
         uses: coverallsapp/github-action@v2.3.8
         with:
           github-token: ${{ secrets.GITHUB_TOKEN }}
@@ -54,14 +61,19 @@ jobs:
           parallel: true
 
   finish:
+    name: Coveralls parallel finish
     needs: unit
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 10
+    permissions:
+      # Signal parallel Coveralls runs completed
+      checks: write
+    defaults:
+      run:
+        shell: bash
     steps:
       - name: Coveralls Finished
-        # Per Actions best practices, SHA is the safest for third party actions
-        # https://github.com/coverallsapp/github-action/releases/tag/v2.3.8
         uses: coverallsapp/github-action@v2.3.8
         with:
-          github-token: ${{ secrets.github_token }}
+          github-token: ${{ secrets.GITHUB_TOKEN }}
           parallel-finished: true

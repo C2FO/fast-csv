@@ -11,25 +11,28 @@ on:
 
 permissions: {}
 
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   analysis:
     name: Scorecard analysis
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 10
     permissions:
+      contents: read
       # Upload results to the code-scanning dashboard
       security-events: write
       # Publish results and enable the Scorecard badge
       id-token: write
     steps:
       - name: Checkout code
-        # https://github.com/actions/checkout/releases/tag/v7.0.1
         uses: actions/checkout@v7.0.1
         with:
           persist-credentials: false
 
       - name: Run analysis
-        # https://github.com/ossf/scorecard-action/releases/tag/v2.5.0
         uses: ossf/scorecard-action@v2.5.0
         with:
           results_file: results.sarif
@@ -37,7 +40,6 @@ jobs:
           publish_results: true
 
       - name: Upload to code-scanning
-        # https://github.com/github/codeql-action/releases/tag/v4.39.1
         uses: github/codeql-action/upload-sarif@v4.39.1
         with:
           sarif_file: results.sarif

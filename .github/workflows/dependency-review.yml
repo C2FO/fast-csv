@@ -2,20 +2,25 @@ name: dependency review
 
 on: [pull_request]
 
-permissions:
-  contents: read
-  pull-requests: write
+permissions: {}
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
 
 jobs:
   dependency-review:
-    runs-on: ubuntu-latest
+    name: Review dependency changes
+    runs-on: ubuntu-24.04
     timeout-minutes: 10
+    permissions:
+      contents: read
+      # Post dependency review results on the pull request when configured
+      pull-requests: write
     steps:
       - name: Checkout Repository
-        # https://github.com/actions/checkout/releases/tag/v7.0.1
         uses: actions/checkout@v7.0.1
       - name: Perform dependency review
-        # https://github.com/actions/dependency-review-action/releases/tag/v5.0.0
         uses: actions/dependency-review-action@v5.0.0
         with:
           fail-on-severity: low
