@@ -46,6 +46,10 @@ See [Conventional Commits](https://conventionalcommits.org) for commit guideline
 
 ## [Unreleased]
 
+### Features
+
+- **deps:** add Node.js 26.x LTS to supported `engines` on 6.x (`^22.0.0 || ^24.0.0 || ^26.0.0`) ([#1349](https://github.com/C2FO/fast-csv/issues/1349))
+
 ### BREAKING CHANGES
 
 - **deps!:** Dropped support for Node.js 20 (EOL) and non-LTS release lines. Supported Node is 22.x and 24.x LTS (`engines.node`: `^22.0.0 || ^24.0.0`).
