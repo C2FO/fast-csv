@@ -135,8 +135,8 @@ importers:
   examples/benchmark:
     dependencies:
       fast-csv:
-        specifier: 5.0.8
-        version: 5.0.8
+        specifier: workspace:*
+        version: link:../../packages/fast-csv
 
   examples/example-runner:
     dependencies:
@@ -159,20 +159,20 @@ importers:
   examples/fast-csv-js:
     dependencies:
       example-runner:
-        specifier: 5.0.8
+        specifier: workspace:*
         version: link:../example-runner
       fast-csv:
-        specifier: 5.0.8
-        version: 5.0.8
+        specifier: workspace:*
+        version: link:../../packages/fast-csv
 
   examples/fast-csv-ts:
     dependencies:
       example-runner:
-        specifier: 5.0.8
+        specifier: workspace:*
         version: link:../example-runner
       fast-csv:
-        specifier: 5.0.8
-        version: 5.0.8
+        specifier: workspace:*
+        version: link:../../packages/fast-csv
       typescript:
         specifier: 5.9.3
         version: 5.9.3
@@ -180,19 +180,19 @@ importers:
   examples/formatting-js:
     dependencies:
       '@fast-csv/format':
-        specifier: 5.0.8
-        version: 5.0.8
+        specifier: workspace:*
+        version: link:../../packages/format
       example-runner:
-        specifier: 5.0.8
+        specifier: workspace:*
         version: link:../example-runner
 
   examples/formatting-ts:
     dependencies:
       '@fast-csv/format':
-        specifier: 5.0.8
-        version: 5.0.8
+        specifier: workspace:*
+        version: link:../../packages/format
       example-runner:
-        specifier: 5.0.8
+        specifier: workspace:*
         version: link:../example-runner
       typescript:
         specifier: 5.9.3
@@ -201,19 +201,19 @@ importers:
   examples/parsing-js:
     dependencies:
       '@fast-csv/parse':
-        specifier: 5.0.8
-        version: 5.0.8
+        specifier: workspace:*
+        version: link:../../packages/parse
       example-runner:
-        specifier: 5.0.8
+        specifier: workspace:*
         version: link:../example-runner
 
   examples/parsing-ts:
     dependencies:
       '@fast-csv/parse':
-        specifier: 5.0.8
-        version: 5.0.8
+        specifier: workspace:*
+        version: link:../../packages/parse
       example-runner:
-        specifier: 5.0.8
+        specifier: workspace:*
         version: link:../example-runner
       typescript:
         specifier: 5.9.3
@@ -1661,12 +1661,6 @@ packages:
   '@eslint/plugin-kit@0.4.1':
     resolution: {integrity: sha512-43/qtrDUokr7LJqoF2c3+RInu/t4zfrpYdoSDfYyhg52rwLV6TnOvdG4fXm7IkSB3wErkcmJS9iEhjVtOSEjjA==}
     engines: {node: ^18.18.0 || ^20.9.0 || >=21.1.0}
-
-  '@fast-csv/format@5.0.8':
-    resolution: {integrity: sha512-ipZW+PF3T/28gpHMkgy1j24aQO3ZHCai5LzxotrECw7csd0+6GAA24q7zS6fqeQMzHsCNDyzAE1AdXodqn5Gzw==}
-
-  '@fast-csv/parse@5.0.8':
-    resolution: {integrity: sha512-i2R1TWa2tgRn9YEsNplzdCv0z8J1O85nUIqPdAQtQOheZ+Pw/3AhekI27Yp095r7qSJK0l8KwphK8WzB3aCtog==}
 
   '@gar/promise-retry@1.0.3':
     resolution: {integrity: sha512-GmzA9ckNokPypTg10pgpeHNQe7ph+iIKKmhKu3Ob9ANkswreCx7R3cKmY781K8QK3AqVL3xVh9A42JvIAbkkSA==}
@@ -4641,10 +4635,6 @@ packages:
 
   extend@3.0.2:
     resolution: {integrity: sha512-fjquC59cD7CyW6urNXK0FBufkZcoiGG80wTuPujX590cB5Ttln20E2UB4S/WARVqhXffZl2LNgS+gQdPIIim/g==}
-
-  fast-csv@5.0.8:
-    resolution: {integrity: sha512-t4rZ2aIpthLq8gnwY9N28CdWZcH0KUDBNL2R5BcdDUdks0uCD8dSHT3IMQq1LAwucASGfQ36TR3P5AZ7AWsCDQ==}
-    engines: {node: '>=20.0.0'}
 
   fast-deep-equal@3.1.3:
     resolution: {integrity: sha512-f3qQ9oQy9j2AhBe/H9VC91wLmKBCCU/gDOnKNAYG5hswO7BLKj09Hc5HYNz9cGI++xlpDCIgDaitVs03ATR84Q==}
@@ -11028,10 +11018,6 @@ snapshots:
       '@eslint/core': 0.17.0
       levn: 0.4.1
 
-  '@fast-csv/format@5.0.8': {}
-
-  '@fast-csv/parse@5.0.8': {}
-
   '@gar/promise-retry@1.0.3': {}
 
   '@hapi/hoek@9.3.0': {}
@@ -14498,11 +14484,6 @@ snapshots:
       is-extendable: 0.1.1
 
   extend@3.0.2: {}
-
-  fast-csv@5.0.8:
-    dependencies:
-      '@fast-csv/format': 5.0.8
-      '@fast-csv/parse': 5.0.8
 
   fast-deep-equal@3.1.3: {}
 

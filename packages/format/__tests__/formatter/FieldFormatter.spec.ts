@@ -118,5 +118,50 @@ describe('FieldFormatter', () => {
                 expect(formatter.format('col', 0, false)).toBe('col');
             });
         });
+
+        describe('escapeFormulas', () => {
+            it('prefixes formula metacharacters when enabled', () => {
+                const formatter = createFormatter({ escapeFormulas: true });
+                expect(formatter.format('=1+1', 0, false)).toBe("'=1+1");
+            });
+
+            it('prefixes before quoting when the field needs quotes', () => {
+                const formatter = createFormatter({ escapeFormulas: true, quoteColumns: true });
+                expect(formatter.format('=a,b', 0, false)).toBe(`"'=a,b"`);
+            });
+
+            it('guards headers and keeps quoteHeaders lookups by original name', () => {
+                const formatter = createFormatter({
+                    escapeFormulas: true,
+                    headers: ['=h1', 'h2'],
+                    quoteHeaders: { '=h1': true },
+                });
+                expect(formatter.format('=h1', 0, true)).toBe(`"'=h1"`);
+                expect(formatter.format('h2', 1, true)).toBe('h2');
+            });
+
+            it('guards String objects and custom toString but not numbers', () => {
+                const formatter = createFormatter({ escapeFormulas: true });
+                expect(formatter.format(new String('=1') as unknown as string, 0, false)).toBe("'=1");
+                expect(
+                    formatter.format(
+                        {
+                            toString: () => {
+                                return '@x';
+                            },
+                        } as unknown as string,
+                        0,
+                        false,
+                    ),
+                ).toBe("'@x");
+                expect(formatter.format(-5 as unknown as string, 0, false)).toBe('-5');
+                expect(formatter.format(BigInt(-5) as unknown as string, 0, false)).toBe('-5');
+            });
+
+            it('does not prefix when disabled', () => {
+                const formatter = createFormatter();
+                expect(formatter.format('=1+1', 0, false)).toBe('=1+1');
+            });
+        });
     });
 });
