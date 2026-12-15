@@ -17,7 +17,8 @@ concurrency:
 
 jobs:
   unit:
-    name: Unit tests
+    # Keep job id/name as "unit" so required checks stay unit (22.x) / unit (24.x).
+    name: unit
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     permissions:
@@ -61,7 +62,8 @@ jobs:
           parallel: true
 
   finish:
-    name: Coveralls parallel finish
+    # Keep name "finish" for branch protection required status check.
+    name: finish
     needs: unit
     runs-on: ubuntu-24.04
     timeout-minutes: 10
