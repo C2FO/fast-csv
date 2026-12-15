@@ -3,6 +3,10 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [5.0.9](https://github.com/C2FO/fast-csv/compare/v5.0.8...v5.0.9) (2026-12-15)
+
+**Note:** Version bump only for package fast-csv
+
 ## [5.0.8](https://github.com/C2FO/fast-csv/compare/v5.0.7...v5.0.8) (2026-10-05)
 
 **Note:** Version bump only for package fast-csv

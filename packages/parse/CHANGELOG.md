@@ -3,6 +3,13 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [5.0.9](https://github.com/C2FO/fast-csv/compare/v5.0.8...v5.0.9) (2026-12-15)
+
+### Bug Fixes
+
+- **parse:** stop re-parsing an unfinished row on every chunk ([df7b43b](https://github.com/C2FO/fast-csv/commit/df7b43b680f606dbc61f1148c6f6eba288f2ee0b))
+- **security:** cap parse buffer, truncate errors, fix format escape ([4fc6149](https://github.com/C2FO/fast-csv/commit/4fc614925ad4c13c08ecfd8833217303c34d8ad0))
+
 ## [5.0.8](https://github.com/C2FO/fast-csv/compare/v5.0.7...v5.0.8) (2026-10-05)
 
 **Note:** Version bump only for package @fast-csv/parse
