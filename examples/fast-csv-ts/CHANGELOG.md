@@ -3,6 +3,12 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [6.1.0](https://github.com/C2FO/fast-csv/compare/v6.0.0...v6.1.0) (2026-12-15)
+
+### Features
+
+- **format:** opt-in escapeFormulas spreadsheet guard ([#1347](https://github.com/C2FO/fast-csv/issues/1347)) ([39b9db9](https://github.com/C2FO/fast-csv/commit/39b9db957fb1b6221566b380e9f8cc63ae541c84))
+
 ## [5.0.8](https://github.com/C2FO/fast-csv/compare/v5.0.7...v5.0.8) (2026-10-05)
 
 **Note:** Version bump only for package fast-csv-ts-examples

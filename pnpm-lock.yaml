@@ -222,7 +222,7 @@ importers:
   packages/fast-csv:
     dependencies:
       '@fast-csv/format':
-        specifier: 6.0.0
+        specifier: 6.1.0
         version: link:../format
       '@fast-csv/parse':
         specifier: 6.0.0
