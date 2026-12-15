@@ -39,6 +39,6 @@ Please include:
 
 - dev-only dependencies that aren't shipped in the packages
 - issues that require attacker-controlled _options_
-- spreadsheet formula injection (CWE-1236), which is the consuming application's responsibility
+- spreadsheet formula injection (CWE-1236) by default — use the opt-in formatter option `escapeFormulas` or application-level sanitization when exporting untrusted data (see [formatting options](https://c2fo.github.io/fast-csv/docs/formatting/options#escapeformulas))
 - unsupported versions
 - the documentation site

@@ -118,5 +118,22 @@ describe('FieldFormatter', () => {
                 expect(formatter.format('col', 0, false)).toBe('col');
             });
         });
+
+        describe('escapeFormulas', () => {
+            it('prefixes formula metacharacters when enabled', () => {
+                const formatter = createFormatter({ escapeFormulas: true });
+                expect(formatter.format('=1+1', 0, false)).toBe("'=1+1");
+            });
+
+            it('prefixes before quoting when the field needs quotes', () => {
+                const formatter = createFormatter({ escapeFormulas: true, quoteColumns: true });
+                expect(formatter.format('=a,b', 0, false)).toBe(`"'=a,b"`);
+            });
+
+            it('does not prefix when disabled', () => {
+                const formatter = createFormatter();
+                expect(formatter.format('=1+1', 0, false)).toBe('=1+1');
+            });
+        });
     });
 });
