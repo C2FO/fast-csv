@@ -17,6 +17,10 @@
     "files": [
         "build/src/**"
     ],
+    "publishConfig": {
+        "access": "public",
+        "provenance": true
+    },
     "repository": {
         "type": "git",
         "url": "git+https://github.com/C2FO/fast-csv.git",
