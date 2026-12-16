@@ -1,0 +1,144 @@
+name: Publish npm
+
+on:
+  push:
+    tags:
+      - 'v*.*.*'
+  # workflow_dispatch only runs release-checks; the publish job is push-tag only.
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: publish-npm-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  release-checks:
+    name: release-checks
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    if: ${{ github.repository == 'C2FO/fast-csv' }}
+    defaults:
+      run:
+        shell: bash
+    steps:
+      # https://github.com/actions/checkout/releases/tag/v7.0.1
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      # https://github.com/pnpm/action-setup/releases/tag/v6.0.10
+
+      - uses: pnpm/action-setup@0977fd99725f1db4007ccb2928dbb4e90d06cc86
+        with:
+          version: 10.34.4
+          run_install: false
+
+      # https://github.com/actions/setup-node/releases/tag/v7.0.0
+
+      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020
+        with:
+          node-version: '24.x'
+          package-manager-cache: false
+
+      - name: Assert tagged commit is on a release branch
+        if: ${{ github.event_name == 'push' }}
+        run: |
+          git fetch --no-tags origin main release/5.0.x
+          if git merge-base --is-ancestor "$GITHUB_SHA" origin/main; then exit 0; fi
+          if git merge-base --is-ancestor "$GITHUB_SHA" origin/release/5.0.x; then exit 0; fi
+          echo "Tagged commit $GITHUB_SHA is not reachable from main or release/5.0.x"
+          exit 1
+
+      - name: Assert tag matches lerna version
+        if: ${{ github.event_name == 'push' }}
+        run: |
+          TAG="${GITHUB_REF_NAME#v}"
+          LERNA_VERSION="$(node -p "require('./lerna.json').version")"
+          if [ "$TAG" != "$LERNA_VERSION" ]; then
+            echo "Tag v$TAG does not match lerna.json version $LERNA_VERSION"
+            exit 1
+          fi
+
+      - run: pnpm install --frozen-lockfile --ignore-scripts
+      - run: pnpm run build
+      - run: |
+          pnpm run lint
+          pnpm exec jest --runInBand --coverage=false
+
+  publish:
+    name: publish
+    needs: release-checks
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    if: ${{ github.repository == 'C2FO/fast-csv' && github.event_name == 'push' }}
+    environment: npm-publish
+    permissions:
+      contents: read
+      id-token: write # OIDC token for npm trusted publishing and provenance
+    defaults:
+      run:
+        shell: bash
+    steps:
+      # https://github.com/actions/checkout/releases/tag/v7.0.1
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      # https://github.com/pnpm/action-setup/releases/tag/v6.0.10
+
+      - uses: pnpm/action-setup@0977fd99725f1db4007ccb2928dbb4e90d06cc86
+        with:
+          version: 10.34.4
+          run_install: false
+
+      # https://github.com/actions/setup-node/releases/tag/v7.0.0
+
+      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020
+        with:
+          node-version: '24.x'
+          registry-url: 'https://registry.npmjs.org'
+          package-manager-cache: false
+
+      - name: Assert tagged commit is on a release branch
+        if: ${{ github.event_name == 'push' }}
+        run: |
+          git fetch --no-tags origin main release/5.0.x
+          if git merge-base --is-ancestor "$GITHUB_SHA" origin/main; then exit 0; fi
+          if git merge-base --is-ancestor "$GITHUB_SHA" origin/release/5.0.x; then exit 0; fi
+          echo "Tagged commit $GITHUB_SHA is not reachable from main or release/5.0.x"
+          exit 1
+
+      - name: Assert tag matches lerna version
+        run: |
+          TAG="${GITHUB_REF_NAME#v}"
+          LERNA_VERSION="$(node -p "require('./lerna.json').version")"
+          [ "$TAG" = "$LERNA_VERSION" ] || { echo "Tag v$TAG does not match lerna.json version $LERNA_VERSION"; exit 1; }
+
+      - run: pnpm install --frozen-lockfile --ignore-scripts
+      - run: pnpm run build
+
+      # Stages (does not publish) each package whose version is not on npm yet.
+      # A maintainer must approve each staged version with 2FA on npm before it goes live.
+      - name: Stage packages for approval
+        run: |
+          set -euo pipefail
+          # npm 12 (staged publishing) is pinned in the lockfile; Node 24 bundles npm 11.
+          NPM12="$PWD/node_modules/.bin/npm"
+          "$NPM12" --version
+          for dir in packages/format packages/parse packages/fast-csv; do
+            name="$(node -p "require('./$dir/package.json').name")"
+            version="$(node -p "require('./$dir/package.json').version")"
+            if [ -n "$(npm view "$name@$version" version 2>/dev/null || true)" ]; then
+              echo "Skipping $name@$version (already published)"
+              continue
+            fi
+            echo "Staging $name@$version"
+            (cd "$dir" && "$NPM12" stage publish --access public --provenance)
+            echo "- staged \`$name@$version\`" >> "$GITHUB_STEP_SUMMARY"
+          done
+          echo "Approve in order (format, parse, fast-csv) with: npm stage list; npm stage approve <stage-id>" >> "$GITHUB_STEP_SUMMARY"
