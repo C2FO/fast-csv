@@ -1,4 +1,8 @@
 packages:
-  - "packages/*"
-  - "examples/*"
-  - "documentation"
+  - 'packages/*'
+  - 'examples/*'
+  - 'documentation'
+
+linkWorkspacePackages: true
+ignoreDepScripts: true
+minimumReleaseAge: 10080

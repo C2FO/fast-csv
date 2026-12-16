@@ -7,7 +7,7 @@
         "build": "lerna run build",
         "lerna:pub": "lerna publish from-git",
         "lerna:version": "lerna version",
-        "release": "pnpm run build && pnpm run lerna:version && pnpm run lerna:pub",
+        "release": "pnpm run build && pnpm run lerna:version",
         "test": "pnpm run lint && pnpm run jest && pnpm run examples",
         "format": "prettier --write \"**/*.{ts,js,json,md,mdx,css}\" --ignore-path .prettierignore",
         "format:check": "prettier --check \"**/*.{ts,js,json,md,mdx,css}\" --ignore-path .prettierignore",
