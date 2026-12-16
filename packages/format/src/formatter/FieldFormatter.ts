@@ -1,5 +1,6 @@
 import { FormatterOptions } from '../FormatterOptions';
 import { Row } from '../types';
+import { prefixFieldIfFormulaInjectionRisk } from './escapeFormulas';
 
 // TODO(major): use native RegExp.escape once engines require Node >=24 (available since Node 24)
 /** Escape special characters for use in a RegExp. */
@@ -22,7 +23,12 @@ export class FieldFormatter<I extends Row, O extends Row> {
             this.headers = formatterOptions.headers;
         }
         this.REPLACE_REGEXP = new RegExp(formatterOptions.quote, 'g');
-        const escapePattern = `[${formatterOptions.delimiter}${escapeRegExp(formatterOptions.rowDelimiter)}|\r|\n]`;
+        const escapePattern = [formatterOptions.delimiter, formatterOptions.rowDelimiter, '\r', '\n']
+            .filter((value) => {
+                return value.length > 0;
+            })
+            .map(escapeRegExp)
+            .join('|');
         this.ESCAPE_REGEXP = new RegExp(escapePattern);
     }
 
@@ -45,21 +51,27 @@ export class FieldFormatter<I extends Row, O extends Row> {
     }
 
     public format(field: string, fieldIndex: number, isHeader: boolean): string {
-        let preparedField = `${field ?? ''}`.replace(/\0/g, '');
+        // skip numeric values (e.g. -5): they are legitimate data, not formulas. Anything else that
+        // stringifies (strings, String objects, custom toString) is guarded.
+        let preparedField = prefixFieldIfFormulaInjectionRisk(
+            `${field ?? ''}`.replace(/\0/g, ''),
+            this.formatterOptions.escapeFormulas,
+            field,
+        );
         const { formatterOptions } = this;
-        if (formatterOptions.quote !== '') {
-            const shouldEscape = preparedField.indexOf(formatterOptions.quote) !== -1;
-            if (!shouldEscape && !this.ESCAPE_REGEXP.test(preparedField) && !this.shouldQuote(fieldIndex, isHeader)) {
-                return preparedField;
-            }
-            const { escape, quote } = formatterOptions;
-            if (escape && escape !== quote) {
-                // Double literal escapes before inserting escapes for embedded quotes.
-                preparedField = preparedField.split(escape).join(escape + escape);
-            }
-            if (shouldEscape) {
-                return this.quoteField(preparedField.replace(this.REPLACE_REGEXP, formatterOptions.escapedQuote));
-            }
+        const { quote, escape } = formatterOptions;
+        if (quote === '') {
+            return preparedField;
+        }
+        const hasEscape = escape !== quote && preparedField.indexOf(escape) !== -1;
+        if (hasEscape) {
+            // Double literal escapes before adding the escapes for embedded quotes.
+            preparedField = preparedField.split(escape).join(escape + escape);
+        }
+        if (preparedField.indexOf(quote) !== -1) {
+            return this.quoteField(preparedField.replace(this.REPLACE_REGEXP, formatterOptions.escapedQuote));
+        }
+        if (hasEscape || this.ESCAPE_REGEXP.test(preparedField) || this.shouldQuote(fieldIndex, isHeader)) {
             return this.quoteField(preparedField);
         }
         return preparedField;

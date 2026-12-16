@@ -18,3 +18,7 @@
 ## Usage
 
 To get started with `@fast-csv/format` [check out the docs](https://c2fo.github.io/fast-csv/docs/formatting/getting-started)
+
+### Spreadsheet formula injection
+
+Untrusted cell values opened in Excel-like apps can run as formulas. Enable `escapeFormulas: true` on write/format options for an opt-in leading-single-quote guard, or sanitize in your own `transform`. Details: [escapeFormulas](https://c2fo.github.io/fast-csv/docs/formatting/options#escapeformulas).

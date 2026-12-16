@@ -1,6 +1,6 @@
 {
     "name": "fast-csv-js-examples",
-    "version": "5.0.8",
+    "version": "6.2.0",
     "private": true,
     "description": "fast-csv examples",
     "scripts": {
@@ -9,7 +9,7 @@
         "example": "run-examples run"
     },
     "dependencies": {
-        "example-runner": "5.0.8",
-        "fast-csv": "5.0.8"
+        "example-runner": "workspace:*",
+        "fast-csv": "workspace:*"
     }
 }

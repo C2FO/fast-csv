@@ -49,6 +49,25 @@ The character used to escape an embedded quote. When `escape` differs from `quot
 
 `i.e`: `First,"Name"' => '"First,""Name"""`
 
+## escapeFormulas
+
+**Type**: `boolean` **Default**: `false`
+
+When `true`, string values that start with characters spreadsheet programs treat as formulas (`=`, `+`, `-`, `@`, tab, carriage return, and common fullwidth Unicode equivalents) are prefixed with a leading single quote (`'`) before quoting runs. This reduces [CSV / formula injection](https://owasp.org/www-community/attacks/CSV_Injection) risk when end users open generated files in Excel or similar tools.
+
+Numeric values (`number`/`bigint`, e.g. `-5`) are written as-is; everything else is stringified and guarded. Headers are guarded too. Note that the leading `'` is kept as literal data by most CSV consumers, so a negative-number _string_ such as `"-5"` will also be prefixed.
+
+This option is **opt-in** and off by default; sanitizing exported data remains the application's responsibility. The behavior aligns with [node-csv `escape_formulas`](https://github.com/adaltas/node-csv/pull/387).
+
+You can also sanitize in a [`transform`](#transform), for example:
+
+```ts
+transform: (row) => ({
+    ...row,
+    notes: /^[=+\-@\t\r]/.test(row.notes ?? '') ? `'${row.notes}` : row.notes,
+}),
+```
+
 ## includeEndRowDelimiter
 
 **Type**: `boolean` **Default**: `false`

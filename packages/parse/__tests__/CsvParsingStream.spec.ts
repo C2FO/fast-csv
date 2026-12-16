@@ -531,7 +531,16 @@ describe('CsvParserStream', () => {
         return new Promise((res, rej) => {
             write(malformed);
             const stream = parseFile(malformed.path, { headers: true });
-            expectErrorEvent(stream, "Parse Error: expected: ',' OR new line got: 'a'. at 'a   \", Las'", res, rej);
+            stream.on('error', (err: Error) => {
+                expect(err.message).toContain("Parse Error: expected: ',' OR new line got: 'a'");
+                expect(err.message).toContain('at \'a   ", Last1');
+                expect(err.message.length).toBeLessThan(256);
+                res(undefined);
+            });
+            stream.on('end', () => {
+                rej(new Error('Expected parse error'));
+            });
+            return;
         });
     });
 

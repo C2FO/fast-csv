@@ -22,9 +22,13 @@ export interface ParserOptionsArgs {
     rtrim?: boolean;
     encoding?: string;
     maxRows?: number;
+    /** Max bytes for an incomplete row held in memory while streaming (default 4 MiB). */
+    maxBufferedBytes?: number;
     skipLines?: number;
     skipRows?: number;
 }
+
+export const DEFAULT_MAX_BUFFERED_BYTES = 4 * 1024 * 1024;
 
 export class ParserOptions {
     public readonly escapedDelimiter: string;
@@ -68,6 +72,8 @@ export class ParserOptions {
     public readonly limitRows: boolean = false;
 
     public readonly maxRows: number = 0;
+
+    public readonly maxBufferedBytes: number = DEFAULT_MAX_BUFFERED_BYTES;
 
     public readonly skipLines: number = 0;
 

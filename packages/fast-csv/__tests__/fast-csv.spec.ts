@@ -10,7 +10,7 @@ describe('formatting function', () => {
 });
 
 describe('formatting and parsing with a custom escape', () => {
-    it('preserves network paths in both quoted and unquoted fields', async () => {
+    it('preserves network paths with and without a delimiter', async () => {
         const options = { escape: '\\' };
         const row = [String.raw`\\server\finance,2026`, String.raw`\\server\finance`];
         const formatted = await csv.writeToString([row], options);
@@ -19,7 +19,7 @@ describe('formatting and parsing with a custom escape', () => {
 
     it('preserves an escape before a quote and at the end of a forced-quoted field', async () => {
         const options = { escape: '%', quote: "'", quoteColumns: true };
-        const row = ["a%'b", 'end%'];
+        const row = ["a%'b", "it's", 'end%'];
         const formatted = await csv.writeToString([row], options);
         await expect(csv.parseString(formatted, options).toArray()).resolves.toEqual([row]);
     });

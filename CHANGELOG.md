@@ -3,6 +3,32 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [6.2.0](https://github.com/C2FO/fast-csv/compare/v6.1.1...v6.2.0) (2026-12-15)
+
+### Features
+
+- **deps:** support node 26 in engines on 6.x ([#1352](https://github.com/C2FO/fast-csv/issues/1352)) ([5852857](https://github.com/C2FO/fast-csv/commit/5852857cc125a057904a3ac88c978ec68061c3cd)), closes [#1349](https://github.com/C2FO/fast-csv/issues/1349)
+
+## [6.1.1](https://github.com/C2FO/fast-csv/compare/v6.1.0...v6.1.1) (2026-12-15)
+
+### Bug Fixes
+
+- **format:** stop spurious quoting for pipe and multi-char delimiters ([#1350](https://github.com/C2FO/fast-csv/issues/1350)) ([baf0225](https://github.com/C2FO/fast-csv/commit/baf02252aff29ec858bf22a274fc57a8407e110e)), closes [#787](https://github.com/C2FO/fast-csv/issues/787) [#787](https://github.com/C2FO/fast-csv/issues/787) [#1253](https://github.com/C2FO/fast-csv/issues/1253) [#1318](https://github.com/C2FO/fast-csv/issues/1318)
+
+# [6.1.0](https://github.com/C2FO/fast-csv/compare/v6.0.0...v6.1.0) (2026-12-15)
+
+### Features
+
+- **format:** opt-in escapeFormulas spreadsheet guard ([#1347](https://github.com/C2FO/fast-csv/issues/1347)) ([39b9db9](https://github.com/C2FO/fast-csv/commit/39b9db957fb1b6221566b380e9f8cc63ae541c84))
+
+# [6.0.0](https://github.com/C2FO/fast-csv/compare/v5.0.8...v6.0.0) (2026-12-15)
+
+### Bug Fixes
+
+- **deps:** update jest monorepo to v30.5.2 ([#1292](https://github.com/C2FO/fast-csv/issues/1292)) ([465595e](https://github.com/C2FO/fast-csv/commit/465595ef094742116a35d6ccad3ffe0bf3c4eddf))
+- **parse:** stop re-parsing an unfinished row on every chunk ([2a349e3](https://github.com/C2FO/fast-csv/commit/2a349e3c2d090eeb3152e3c315048d759223b652))
+- **security:** cap parse buffer, truncate errors, fix format escape ([e97a59c](https://github.com/C2FO/fast-csv/commit/e97a59cca0c5844d039efd7282658da792acb356))
+
 ## [5.0.8](https://github.com/C2FO/fast-csv/compare/v5.0.7...v5.0.8) (2026-10-05)
 
 **Note:** Version bump only for package fast-csv
@@ -25,6 +51,10 @@ See [Conventional Commits](https://conventionalcommits.org) for commit guideline
 - Revert "fix(deps): update dependency typescript to v5.9.2 (#1130)" (#1136) ([15cb9f5](https://github.com/C2FO/fast-csv/commit/15cb9f5bcd81e6b7fb9725e3648688fe71b797c4)), closes [#1130](https://github.com/C2FO/fast-csv/issues/1130) [#1136](https://github.com/C2FO/fast-csv/issues/1136)
 
 ## [Unreleased]
+
+### Features
+
+- **deps:** add Node.js 26.x LTS to supported `engines` on 6.x (`^22.0.0 || ^24.0.0 || ^26.0.0`) ([#1349](https://github.com/C2FO/fast-csv/issues/1349))
 
 ### BREAKING CHANGES
 
