@@ -120,6 +120,16 @@ jobs:
           # npm 12 (staged publishing) is pinned in the lockfile; Node 24 bundles npm 11.
           NPM12="$PWD/node_modules/.bin/npm"
           "$NPM12" --version
+          # Releases from main move `latest`. Anything else (e.g. the 5.x backport
+          # branch) must NOT, or `npm install fast-csv` would resolve to the old major.
+          git fetch --no-tags origin main
+          if git merge-base --is-ancestor "$GITHUB_SHA" origin/main; then
+            DIST_TAG=latest
+          else
+            DIST_TAG=latest-5
+          fi
+          echo "Using dist-tag: $DIST_TAG"
+          echo "dist-tag: \`$DIST_TAG\`" >> "$GITHUB_STEP_SUMMARY"
           for dir in packages/format packages/parse packages/fast-csv; do
             name="$(node -p "require('./$dir/package.json').name")"
             version="$(node -p "require('./$dir/package.json').version")"
@@ -128,7 +138,7 @@ jobs:
               continue
             fi
             echo "Staging $name@$version"
-            (cd "$dir" && "$NPM12" stage publish --access public --provenance)
+            (cd "$dir" && "$NPM12" stage publish --access public --provenance --tag "$DIST_TAG")
             echo "- staged \`$name@$version\`" >> "$GITHUB_STEP_SUMMARY"
           done
           echo "Approve in order (format, parse, fast-csv) with: npm stage list; npm stage approve <stage-id>" >> "$GITHUB_STEP_SUMMARY"
