@@ -225,7 +225,7 @@ importers:
         specifier: 6.2.1
         version: link:../format
       '@fast-csv/parse':
-        specifier: 6.2.1
+        specifier: 6.2.2
         version: link:../parse
 
   packages/format:

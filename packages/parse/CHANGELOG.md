@@ -3,6 +3,12 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [6.2.2](https://github.com/C2FO/fast-csv/compare/v6.2.1...v6.2.2) (2026-12-16)
+
+### Bug Fixes
+
+- **parse:** preserve strict column mismatch reason ([#1356](https://github.com/C2FO/fast-csv/issues/1356)) ([fd2e02f](https://github.com/C2FO/fast-csv/commit/fd2e02f6265c7d27e22a5aa2434db56043947f7f))
+
 ## [6.2.1](https://github.com/C2FO/fast-csv/compare/v6.2.0...v6.2.1) (2026-12-16)
 
 **Note:** Version bump only for package @fast-csv/parse
