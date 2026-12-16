@@ -60,23 +60,18 @@ export class FieldFormatter<I extends Row, O extends Row> {
         );
         const { formatterOptions } = this;
         const { quote, escape } = formatterOptions;
-        let mustQuote = false;
-        if (quote !== '') {
-            if (preparedField.indexOf(quote) !== -1) {
-                preparedField = preparedField.replace(this.REPLACE_REGEXP, formatterOptions.escapedQuote);
-                mustQuote = true;
-            }
+        if (quote === '') {
+            return preparedField;
         }
-        if (escape !== quote && preparedField.indexOf(escape) !== -1) {
-            const escapeRegexp = new RegExp(escapeRegExp(escape), 'g');
-            preparedField = preparedField.replace(escapeRegexp, `${escape}${escape}`);
-            mustQuote = true;
+        const hasEscape = escape !== quote && preparedField.indexOf(escape) !== -1;
+        if (hasEscape) {
+            // Double literal escapes before adding the escapes for embedded quotes.
+            preparedField = preparedField.split(escape).join(escape + escape);
         }
-        if (mustQuote) {
-            return this.quoteField(preparedField);
+        if (preparedField.indexOf(quote) !== -1) {
+            return this.quoteField(preparedField.replace(this.REPLACE_REGEXP, formatterOptions.escapedQuote));
         }
-        const hasEscapeCharacters = preparedField.search(this.ESCAPE_REGEXP) !== -1;
-        if (hasEscapeCharacters || this.shouldQuote(fieldIndex, isHeader)) {
+        if (hasEscape || this.ESCAPE_REGEXP.test(preparedField) || this.shouldQuote(fieldIndex, isHeader)) {
             return this.quoteField(preparedField);
         }
         return preparedField;
