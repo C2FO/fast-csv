@@ -109,11 +109,29 @@ jobs:
           LERNA_VERSION="$(node -p "require('./lerna.json').version")"
           [ "$TAG" = "$LERNA_VERSION" ] || { echo "Tag v$TAG does not match lerna.json version $LERNA_VERSION"; exit 1; }
 
-      - name: Check npm supports trusted publishing (>= 11.5.1)
+      # Staged publishing needs npm 12; Node 24 bundles npm 11.
+      - name: Install npm with staged publishing support
         run: |
-          V="$(npm --version)"
-          echo "npm $V"
-          [ "$(printf '%s\n' 11.5.1 "$V" | sort -V | head -n1)" = "11.5.1" ] || { echo "npm too old for trusted publishing"; exit 1; }
+          npm install -g npm@12.2.3
+          npm --version
 
       - run: pnpm install --frozen-lockfile --ignore-scripts
-      - run: pnpm exec lerna publish from-git --yes
+      - run: pnpm run build
+
+      # Stages (does not publish) each package whose version is not on npm yet.
+      # A maintainer must approve each staged version with 2FA on npm before it goes live.
+      - name: Stage packages for approval
+        run: |
+          set -euo pipefail
+          for dir in packages/format packages/parse packages/fast-csv; do
+            name="$(node -p "require('./$dir/package.json').name")"
+            version="$(node -p "require('./$dir/package.json').version")"
+            if [ -n "$(npm view "$name@$version" version 2>/dev/null || true)" ]; then
+              echo "Skipping $name@$version (already published)"
+              continue
+            fi
+            echo "Staging $name@$version"
+            (cd "$dir" && npm stage publish --access public --provenance)
+            echo "- staged \`$name@$version\`" >> "$GITHUB_STEP_SUMMARY"
+          done
+          echo "Approve in order (format, parse, fast-csv) with: npm stage list; npm stage approve <stage-id>" >> "$GITHUB_STEP_SUMMARY"
