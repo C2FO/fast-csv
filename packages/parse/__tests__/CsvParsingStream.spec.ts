@@ -291,6 +291,48 @@ describe('CsvParserStream', () => {
             );
         });
 
+        it('should forward strict column mismatch reasons on data-invalid when headers use a transform (regression #772)', () => {
+            return new Promise<void>((resolve, reject) => {
+                const content = 'header1,header2\ntest1,test2,test3\ntest4\n';
+                const invalidRows: Row[] = [];
+                const invalidReasons: string[] = [];
+                const rows: RowMap[] = [];
+                const stream = createParserStream({
+                    headers: (headers: HeaderArray) => {
+                        return headers.map((header) => {
+                            return header?.toUpperCase();
+                        });
+                    },
+                    strictColumnHandling: true,
+                });
+                stream
+                    .on('data-invalid', (row: Row, _rowNumber: number, reason: string) => {
+                        invalidRows.push(row);
+                        invalidReasons.push(reason);
+                    })
+                    .on('data', (row: RowMap) => {
+                        rows.push(row);
+                    })
+                    .on('error', reject)
+                    .on('end', (count: number) => {
+                        try {
+                            expect(rows).toEqual([]);
+                            expect(invalidRows).toEqual([['test1', 'test2', 'test3'], ['test4']]);
+                            expect(invalidReasons).toEqual([
+                                'Column header mismatch expected: 2 columns got: 3',
+                                'Column header mismatch expected: 2 columns got: 1',
+                            ]);
+                            expect(count).toBe(2);
+                            resolve();
+                        } catch (err) {
+                            reject(err instanceof Error ? err : new Error(String(err)));
+                        }
+                    });
+                stream.write(content);
+                stream.end();
+            });
+        });
+
         it('should allow specifying of columns as a sparse array', async () => {
             const expected = noHeadersAndQuotes.parsed.map((r) => {
                 return {
