@@ -99,6 +99,28 @@ describe('FieldFormatter', () => {
                 expect(formatter.format('c"o"l', 0, false)).toBe('"c""o""l"');
             });
 
+            describe('custom escape', () => {
+                it('doubles literal escapes before escaping embedded quotes', () => {
+                    const formatter = createFormatter({
+                        escape: '%',
+                        quote: "'",
+                        quoteColumns: true,
+                    });
+                    expect(formatter.format("a%'b", 0, false)).toBe("'a%%%'b'");
+                    expect(formatter.format("it's", 1, false)).toBe("'it%'s'");
+                    expect(formatter.format('end%', 2, false)).toBe("'end%%'");
+                });
+
+                it('does not mutate escapes when quoting is disabled', () => {
+                    const formatter = createFormatter({
+                        escape: '\\',
+                        quote: false,
+                        quoteColumns: true,
+                    });
+                    expect(formatter.format(String.raw`\\server\finance`, 0, false)).toBe(String.raw`\\server\finance`);
+                });
+            });
+
             it('should quote the field if it contains a rowDelimiter', () => {
                 const formatter = createFormatter({ rowDelimiter: '\r\n' });
                 expect(formatter.format('col\r\n', 0, false)).toBe('"col\r\n"');
