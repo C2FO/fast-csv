@@ -189,7 +189,7 @@ importers:
   packages/fast-csv:
     dependencies:
       '@fast-csv/format':
-        specifier: 5.1.1
+        specifier: 5.1.2
         version: link:../format
       '@fast-csv/parse':
         specifier: 5.0.9
