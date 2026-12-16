@@ -1,0 +1,117 @@
+name: Publish npm
+
+on:
+  push:
+    tags:
+      - 'v*.*.*'
+  # workflow_dispatch only runs release-checks; the publish job is push-tag only.
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: publish-npm-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  release-checks:
+    name: release-checks
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    if: github.repository == 'C2FO/fast-csv'
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          fetch-depth: 0
+
+      - uses: pnpm/action-setup@v6.0.10
+        with:
+          version: 10.34.7
+          run_install: false
+
+      - uses: actions/setup-node@v7.0.0
+        with:
+          node-version: '24.x'
+          package-manager-cache: false
+
+      - name: Assert tagged commit is on a release branch
+        if: github.event_name == 'push'
+        run: |
+          git fetch --no-tags origin main release/5.0.x
+          if git merge-base --is-ancestor "$GITHUB_SHA" origin/main; then exit 0; fi
+          if git merge-base --is-ancestor "$GITHUB_SHA" origin/release/5.0.x; then exit 0; fi
+          echo "Tagged commit $GITHUB_SHA is not reachable from main or release/5.0.x"
+          exit 1
+
+      - name: Assert tag matches lerna version
+        if: github.event_name == 'push'
+        run: |
+          TAG="${GITHUB_REF_NAME#v}"
+          LERNA_VERSION="$(node -p "require('./lerna.json').version")"
+          if [ "$TAG" != "$LERNA_VERSION" ]; then
+            echo "Tag v$TAG does not match lerna.json version $LERNA_VERSION"
+            exit 1
+          fi
+
+      - run: pnpm install --frozen-lockfile --ignore-scripts
+      - run: pnpm run build
+      - run: |
+          pnpm run lint
+          pnpm exec jest --runInBand --coverage=false
+
+  publish:
+    name: publish
+    needs: release-checks
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    if: github.repository == 'C2FO/fast-csv' && github.event_name == 'push'
+    environment: npm-publish
+    permissions:
+      contents: read
+      id-token: write
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          fetch-depth: 0
+
+      - uses: pnpm/action-setup@v6.0.10
+        with:
+          version: 10.34.7
+          run_install: false
+
+      - uses: actions/setup-node@v7.0.0
+        with:
+          node-version: '24.x'
+          registry-url: 'https://registry.npmjs.org'
+          package-manager-cache: false
+
+      - name: Assert tagged commit is on a release branch
+        if: github.event_name == 'push'
+        run: |
+          git fetch --no-tags origin main release/5.0.x
+          if git merge-base --is-ancestor "$GITHUB_SHA" origin/main; then exit 0; fi
+          if git merge-base --is-ancestor "$GITHUB_SHA" origin/release/5.0.x; then exit 0; fi
+          echo "Tagged commit $GITHUB_SHA is not reachable from main or release/5.0.x"
+          exit 1
+
+      - name: Assert tag matches lerna version
+        run: |
+          TAG="${GITHUB_REF_NAME#v}"
+          LERNA_VERSION="$(node -p "require('./lerna.json').version")"
+          [ "$TAG" = "$LERNA_VERSION" ] || { echo "Tag v$TAG does not match lerna.json version $LERNA_VERSION"; exit 1; }
+
+      - name: Check npm supports trusted publishing (>= 11.5.1)
+        run: |
+          V="$(npm --version)"
+          echo "npm $V"
+          [ "$(printf '%s\n' 11.5.1 "$V" | sort -V | head -n1)" = "11.5.1" ] || { echo "npm too old for trusted publishing"; exit 1; }
+
+      - run: pnpm install --frozen-lockfile --ignore-scripts
+      - run: pnpm exec lerna publish from-git --yes
