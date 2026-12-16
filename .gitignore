@@ -9,3 +9,4 @@ coverage
 **/*.tmp.csv
 **/*.tsbuildinfo
 lerna-debug.log
+.cache/

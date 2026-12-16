@@ -8,27 +8,29 @@ overrides:
   '@docusaurus/core>tinypool': 2.2.0
   '@istanbuljs/load-nyc-config>js-yaml': 4.3.2
   '@jest/reporters>glob': 14.0.7
-  '@npmcli/arborist>minimatch': 11.0.9
+  '@npmcli/arborist>minimatch': 11.0.10
   '@npmcli/map-workspaces>glob': 14.0.7
-  '@npmcli/map-workspaces>minimatch': 11.0.9
+  '@npmcli/map-workspaces>minimatch': 11.0.10
   '@npmcli/package-json>glob': 14.0.7
-  '@nx/devkit>minimatch': 11.0.9
-  '@tufjs/models>minimatch': 11.0.9
-  '@typescript-eslint/typescript-estree>minimatch': 11.0.9
+  '@nx/devkit>minimatch': 11.0.10
+  '@tufjs/models>minimatch': 11.0.10
+  '@typescript-eslint/typescript-estree>minimatch': 11.0.10
   axios>follow-redirects: 1.16.2
   cacache>glob: 14.0.7
-  ignore-walk>minimatch: 11.0.9
+  cheerio-select>css-what: 8.1.0
+  css-select>css-what: 8.1.0
+  ignore-walk>minimatch: 11.0.10
   jest-config>glob: 14.0.7
   jest-runtime>glob: 14.0.7
   lerna>js-yaml: 4.3.2
   lerna>pacote: 21.5.1
   lerna>tar: 7.5.22
-  node-gyp>tar: 7.5.22
-  pacote>tar: 7.5.22
+  node-gyp>tar: 8.0.2
+  pacote>tar: 8.0.2
   nx>axios: 1.20.0
   nx>brace-expansion: 5.0.12
   nx>follow-redirects: 1.16.2
-  nx>minimatch: 11.0.9
+  nx>minimatch: 11.0.10
   nx>smol-toml: 1.9.1
   postcss-calc>postcss-selector-parser: 7.1.7
   postcss-discard-unused>postcss-selector-parser: 7.1.6
@@ -37,10 +39,11 @@ overrides:
   postcss-unique-selectors>postcss-selector-parser: 7.1.6
   serialize-javascript: 7.1.4
   sockjs>faye-websocket: 0.12.0
-  sockjs>websocket-driver: 0.8.2
+  sockjs>websocket-driver: 0.8.3
   stylehacks>postcss-selector-parser: 7.1.6
+  svgo>css-what: 8.1.0
   test-exclude>glob: 14.0.7
-  test-exclude>minimatch: 11.0.9
+  test-exclude>minimatch: 11.0.10
   uuid: 14.0.2
 
 importers:
@@ -132,7 +135,7 @@ importers:
   examples/benchmark:
     dependencies:
       fast-csv:
-        specifier: 5.0.8
+        specifier: workspace:*
         version: link:../../packages/fast-csv
 
   examples/example-runner:
@@ -156,19 +159,19 @@ importers:
   examples/fast-csv-js:
     dependencies:
       example-runner:
-        specifier: 5.0.8
+        specifier: workspace:*
         version: link:../example-runner
       fast-csv:
-        specifier: 5.0.8
+        specifier: workspace:*
         version: link:../../packages/fast-csv
 
   examples/fast-csv-ts:
     dependencies:
       example-runner:
-        specifier: 5.0.8
+        specifier: workspace:*
         version: link:../example-runner
       fast-csv:
-        specifier: 5.0.8
+        specifier: workspace:*
         version: link:../../packages/fast-csv
       typescript:
         specifier: 5.9.3
@@ -177,19 +180,19 @@ importers:
   examples/formatting-js:
     dependencies:
       '@fast-csv/format':
-        specifier: 5.0.8
+        specifier: workspace:*
         version: link:../../packages/format
       example-runner:
-        specifier: 5.0.8
+        specifier: workspace:*
         version: link:../example-runner
 
   examples/formatting-ts:
     dependencies:
       '@fast-csv/format':
-        specifier: 5.0.8
+        specifier: workspace:*
         version: link:../../packages/format
       example-runner:
-        specifier: 5.0.8
+        specifier: workspace:*
         version: link:../example-runner
       typescript:
         specifier: 5.9.3
@@ -198,19 +201,19 @@ importers:
   examples/parsing-js:
     dependencies:
       '@fast-csv/parse':
-        specifier: 5.0.8
+        specifier: workspace:*
         version: link:../../packages/parse
       example-runner:
-        specifier: 5.0.8
+        specifier: workspace:*
         version: link:../example-runner
 
   examples/parsing-ts:
     dependencies:
       '@fast-csv/parse':
-        specifier: 5.0.8
+        specifier: workspace:*
         version: link:../../packages/parse
       example-runner:
-        specifier: 5.0.8
+        specifier: workspace:*
         version: link:../example-runner
       typescript:
         specifier: 5.9.3
@@ -219,10 +222,10 @@ importers:
   packages/fast-csv:
     dependencies:
       '@fast-csv/format':
-        specifier: 5.0.8
+        specifier: 6.1.1
         version: link:../format
       '@fast-csv/parse':
-        specifier: 5.0.8
+        specifier: 6.0.0
         version: link:../parse
 
   packages/format:
@@ -965,8 +968,8 @@ packages:
     peerDependencies:
       '@babel/core': ^7.0.0-0
 
-  '@babel/runtime@7.29.16':
-    resolution: {integrity: sha512-LKBjGopxrQE0aFucNL69OyyyF143MOWUULEOftU3oCgyD35Sy84UUpVnt/sNvTb7ZmCyALSt7om+fojlW35zYQ==}
+  '@babel/runtime@7.29.17':
+    resolution: {integrity: sha512-CvlZdpED5dsu21yK0DfpXksJWt1zeW09lY49hp7P9cA5Qedx/QkwEs1PfluSJjijH9i94oT9LmtgGWlPY8ISzw==}
     engines: {node: '>=6.9.0'}
 
   '@babel/runtime@7.29.7':
@@ -4002,9 +4005,9 @@ packages:
     resolution: {integrity: sha512-6Fv1DV/TYw//QF5IzQdqsNDjx/wc8TrMBZsqjL9eW01tWb7R7k/mq+/VXfJCl7SoD5emsJop9cOByJZfs8hYIw==}
     engines: {node: ^10 || ^12.20.0 || ^14.13.0 || >=15.0.0}
 
-  css-what@6.2.2:
-    resolution: {integrity: sha512-u/O3vwbptzhMs3L1fQE82ZSLHQQfto5gyZzwteVIEyeaY5Fc7R4dapF/BvRoSYFeqfBk4m0V1Vafq5Pjv25wvA==}
-    engines: {node: '>= 6'}
+  css-what@8.1.0:
+    resolution: {integrity: sha512-P7VMq265N8+Qgb8o6dPpyGgq4oPa8kLaLKOadQva5Tk+JwPALXRh9TIqN3U4moxXJIUFrMFbgqg9D54FuWpGgQ==}
+    engines: {node: '>=20.19.0'}
 
   cssdb@8.9.0:
     resolution: {integrity: sha512-J8jOU/hLjaXcO1LldOLraJSQpfLXRKof0I7mtbRyOy2AAXgqst0x9rlgi2qXeD6d0ou3ZLqcPAMqYVbpCbrxEw==}
@@ -6185,8 +6188,8 @@ packages:
   minimalistic-assert@1.0.1:
     resolution: {integrity: sha512-UtJcAD4yEaGtjPezWuO9wC4nwUnVH/8/Im3yEHQP4b67cXlD/Qr9hdITCU1xDbSEXg2XKNaP8jsReV7vQd00/A==}
 
-  minimatch@11.0.9:
-    resolution: {integrity: sha512-KCFkfyjqerNlSstjlhIGNXIKZGA/6O4V4RlhZ+Dsr621SPPw0mzlypE9D9ZOoPiVefHID+j7/XuMMlqfD/F60Q==}
+  minimatch@11.0.10:
+    resolution: {integrity: sha512-L3/cjhQ5E6lft0VCp/2mO3Ic74RnutKy3rz7iGwp/6w1hKcO262g2rbfacFyw6eBig5OdI0nu5PpuA0/WQs9Tw==}
     engines: {node: 20 || >=22}
 
   minimatch@3.1.4:
@@ -7930,6 +7933,10 @@ packages:
     resolution: {integrity: sha512-MFO/QzvtAOmJbkhOaCTvbGcFN9L9b+JunIsDwaKljSOdcLMea3NJ1k9Usz/rjdfSXTq4dfzfeS7W4p4YOAAHeA==}
     engines: {node: '>=18'}
 
+  tar@8.0.2:
+    resolution: {integrity: sha512-1keL/dBVXwzliTinVjILeV/qZ2K3NNVFpg4JM1h3REOUJFamSLZmzVbCJXS6mF91//NwSaCbQ0gqmNwzE+ExCA==}
+    engines: {node: '>=22'}
+
   terser-webpack-plugin@5.6.0:
     resolution: {integrity: sha512-Eum+5ajkaOhf5KbM26osvv21kLD7BaGqQ1UA4Ami4arYwylmGUQTgHFpHDdmJod1q4QXa66p0to/FBKID+J1vA==}
     engines: {node: '>= 10.13.0'}
@@ -8420,8 +8427,8 @@ packages:
       webpack:
         optional: true
 
-  websocket-driver@0.8.2:
-    resolution: {integrity: sha512-ibgpDbtuNYeh1AAm5iJvtGDMKMFGytmQ5wT7Ti6idUI/qbuITYxkyrHVEYNpl58VBbjvlGz3eNFKStiuZGuLNg==}
+  websocket-driver@0.8.3:
+    resolution: {integrity: sha512-p8+UX0d2H+gKfbaHOhr201sNQ/+vmkCULSGqRJp5pOxzOG8KKGnbuzqDuhoPqnKNC/vgM1c0COdMKSTjasDNpA==}
     engines: {node: '>=0.10.0'}
 
   websocket-extensions@0.3.0:
@@ -9541,7 +9548,7 @@ snapshots:
     transitivePeerDependencies:
       - supports-color
 
-  '@babel/runtime@7.29.16': {}
+  '@babel/runtime@7.29.17': {}
 
   '@babel/runtime@7.29.7': {}
 
@@ -11659,7 +11666,7 @@ snapshots:
       hosted-git-info: 9.0.3
       json-stringify-nice: 1.1.4
       lru-cache: 11.3.6
-      minimatch: 11.0.9
+      minimatch: 11.0.10
       nopt: 8.1.0
       npm-install-checks: 7.1.2
       npm-package-arg: 13.0.1
@@ -11712,7 +11719,7 @@ snapshots:
       '@npmcli/name-from-folder': 4.0.0
       '@npmcli/package-json': 7.0.2
       glob: 14.0.7
-      minimatch: 11.0.9
+      minimatch: 11.0.10
 
   '@npmcli/metavuln-calculator@9.0.3':
     dependencies:
@@ -11768,7 +11775,7 @@ snapshots:
       '@zkochan/js-yaml': 0.0.7
       ejs: 5.0.1
       enquirer: 2.3.6
-      minimatch: 11.0.9
+      minimatch: 11.0.10
       nx: 22.7.12
       semver: 7.8.5
       tslib: 2.8.1
@@ -12106,7 +12113,7 @@ snapshots:
 
   '@slorber/react-helmet-async@1.3.0(react-dom@18.3.1(react@18.3.1))(react@18.3.1)':
     dependencies:
-      '@babel/runtime': 7.29.16
+      '@babel/runtime': 7.29.17
       invariant: 2.2.4
       prop-types: 15.8.1
       react: 18.3.1
@@ -12222,7 +12229,7 @@ snapshots:
   '@tufjs/models@4.1.0':
     dependencies:
       '@tufjs/canonical-json': 2.0.0
-      minimatch: 11.0.9
+      minimatch: 11.0.10
 
   '@tybys/wasm-util@0.10.4':
     dependencies:
@@ -12546,7 +12553,7 @@ snapshots:
       '@typescript-eslint/types': 8.56.1
       '@typescript-eslint/visitor-keys': 8.56.1
       debug: 4.4.3(supports-color@7.2.0)
-      minimatch: 11.0.9
+      minimatch: 11.0.10
       semver: 7.8.5
       tinyglobby: 0.2.17
       ts-api-utils: 2.5.0(typescript@5.9.3)
@@ -12561,7 +12568,7 @@ snapshots:
       '@typescript-eslint/types': 8.63.0
       '@typescript-eslint/visitor-keys': 8.63.0
       debug: 4.4.3(supports-color@7.2.0)
-      minimatch: 11.0.9
+      minimatch: 11.0.10
       semver: 7.8.5
       tinyglobby: 0.2.17
       ts-api-utils: 2.5.0(typescript@5.9.3)
@@ -12576,7 +12583,7 @@ snapshots:
       '@typescript-eslint/types': 8.72.1
       '@typescript-eslint/visitor-keys': 8.72.1
       debug: 4.4.3(supports-color@7.2.0)
-      minimatch: 11.0.9
+      minimatch: 11.0.10
       semver: 7.8.5
       tinyglobby: 0.2.17
       ts-api-utils: 2.5.0(typescript@5.9.3)
@@ -13348,7 +13355,7 @@ snapshots:
     dependencies:
       boolbase: 1.0.0
       css-select: 5.2.2
-      css-what: 6.2.2
+      css-what: 8.1.0
       domelementtype: 2.3.0
       domhandler: 5.0.3
       domutils: 3.2.2
@@ -13725,7 +13732,7 @@ snapshots:
   css-select@4.3.0:
     dependencies:
       boolbase: 1.0.0
-      css-what: 6.2.2
+      css-what: 8.1.0
       domhandler: 4.3.1
       domutils: 2.8.0
       nth-check: 2.1.1
@@ -13733,7 +13740,7 @@ snapshots:
   css-select@5.2.2:
     dependencies:
       boolbase: 1.0.0
-      css-what: 6.2.2
+      css-what: 8.1.0
       domhandler: 5.0.3
       domutils: 3.2.2
       nth-check: 2.1.1
@@ -13748,7 +13755,7 @@ snapshots:
       mdn-data: 2.0.30
       source-map-js: 1.2.2
 
-  css-what@6.2.2: {}
+  css-what@8.1.0: {}
 
   cssdb@8.9.0: {}
 
@@ -14510,7 +14517,7 @@ snapshots:
 
   faye-websocket@0.12.0:
     dependencies:
-      websocket-driver: 0.8.2
+      websocket-driver: 0.8.3
 
   fb-watchman@2.0.2:
     dependencies:
@@ -14739,7 +14746,7 @@ snapshots:
 
   glob@14.0.7:
     dependencies:
-      minimatch: 11.0.9
+      minimatch: 11.0.10
       minipass: 7.1.3
       path-scurry: 3.0.0
 
@@ -14942,7 +14949,7 @@ snapshots:
 
   history@4.10.1:
     dependencies:
-      '@babel/runtime': 7.29.16
+      '@babel/runtime': 7.29.17
       loose-envify: 1.4.0
       resolve-pathname: 3.0.0
       tiny-invariant: 1.3.3
@@ -15115,7 +15122,7 @@ snapshots:
 
   ignore-walk@8.0.0:
     dependencies:
-      minimatch: 11.0.9
+      minimatch: 11.0.10
 
   ignore@5.3.2: {}
 
@@ -16690,7 +16697,7 @@ snapshots:
 
   minimalistic-assert@1.0.1: {}
 
-  minimatch@11.0.9:
+  minimatch@11.0.10:
     dependencies:
       '@isaacs/nonrecursive-glob-match': 1.1.0
       brace-expansion: 5.0.12
@@ -16815,7 +16822,7 @@ snapshots:
       nopt: 9.0.0
       proc-log: 6.1.0
       semver: 7.7.2
-      tar: 7.5.22
+      tar: 8.0.2
       tinyglobby: 0.2.12
       undici: 6.29.1
       which: 6.0.1
@@ -16997,7 +17004,7 @@ snapshots:
       mime-db: 1.52.0
       mime-types: 2.1.35
       mimic-fn: 2.1.0
-      minimatch: 11.0.9
+      minimatch: 11.0.10
       minimist: 1.2.8
       ms: 2.1.3
       npm-run-path: 4.0.1
@@ -17241,7 +17248,7 @@ snapshots:
       proc-log: 6.1.0
       sigstore: 4.1.1
       ssri: 13.0.1
-      tar: 7.5.22
+      tar: 8.0.2
     transitivePeerDependencies:
       - supports-color
 
@@ -18555,7 +18562,7 @@ snapshots:
     dependencies:
       faye-websocket: 0.12.0
       uuid: 14.0.2
-      websocket-driver: 0.8.2
+      websocket-driver: 0.8.3
 
   socks-proxy-agent@8.0.5:
     dependencies:
@@ -18773,7 +18780,7 @@ snapshots:
       commander: 7.2.0
       css-select: 5.2.2
       css-tree: 2.3.1
-      css-what: 6.2.2
+      css-what: 8.1.0
       csso: 5.0.5
       picocolors: 1.1.1
       sax: 1.6.0
@@ -18805,6 +18812,8 @@ snapshots:
       minizlib: 3.1.0
       yallist: 5.0.0
 
+  tar@8.0.2: {}
+
   terser-webpack-plugin@5.6.0(clean-css@5.3.3)(cssnano@6.1.2(postcss@8.5.26))(html-minifier-terser@7.2.0)(postcss@8.5.26)(webpack@5.106.2(postcss@8.5.26)):
     dependencies:
       '@jridgewell/trace-mapping': 0.3.31
@@ -18829,7 +18838,7 @@ snapshots:
     dependencies:
       '@istanbuljs/schema': 0.1.6
       glob: 14.0.7
-      minimatch: 11.0.9
+      minimatch: 11.0.10
 
   text-extensions@1.9.0: {}
 
@@ -19351,7 +19360,7 @@ snapshots:
     optionalDependencies:
       webpack: 5.106.2(clean-css@5.3.3)(cssnano@6.1.2(postcss@8.5.26))(html-minifier-terser@7.2.0)(postcss@8.5.26)
 
-  websocket-driver@0.8.2:
+  websocket-driver@0.8.3:
     dependencies:
       http-parser-js: 0.5.10
       safe-buffer: 5.2.1

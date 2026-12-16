@@ -1,10 +1,10 @@
 {
     "name": "fast-csv-benchmarks",
-    "version": "5.0.8",
+    "version": "6.2.0",
     "private": true,
     "description": "fast-csv examples",
     "dependencies": {
-        "fast-csv": "5.0.8"
+        "fast-csv": "workspace:*"
     },
     "scripts": {
         "benchmarks": "node ./index.js"

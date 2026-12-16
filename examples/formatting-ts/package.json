@@ -1,6 +1,6 @@
 {
     "name": "@fast-csv/formatting-ts-examples",
-    "version": "5.0.8",
+    "version": "6.1.1",
     "private": true,
     "description": "fast-csv formatting typescript examples",
     "scripts": {
@@ -12,8 +12,8 @@
         "compile": "tsc"
     },
     "dependencies": {
-        "@fast-csv/format": "5.0.8",
-        "example-runner": "5.0.8",
+        "@fast-csv/format": "workspace:*",
+        "example-runner": "workspace:*",
         "typescript": "5.9.3"
     }
 }
