@@ -217,6 +217,14 @@ describe('RowFormatter', () => {
                         const formatter = createFormatter({ headers: false });
                         await expect(formatRow(row, formatter)).resolves.toEqual(['a1,b1']);
                     });
+
+                    it('should preserve each row width even with duplicate keys', async () => {
+                        const formatter = createFormatter({ headers: false });
+                        const wider: RowHashArray = [...row, ['b', 'b2']];
+                        await expect(formatRow(row, formatter)).resolves.toEqual(['a1,b1']);
+                        await expect(formatRow(wider, formatter)).resolves.toEqual(['\na1,b1,b2']);
+                        await expect(formatRow(row.slice(0, 1), formatter)).resolves.toEqual(['\na1']);
+                    });
                 });
 
                 describe('with headers=true', () => {
@@ -227,6 +235,11 @@ describe('RowFormatter', () => {
                 });
 
                 describe('with headers provided', () => {
+                    it('should respect the provided width when writeHeaders is false', async () => {
+                        const formatter = createFormatter({ headers: ['a'], writeHeaders: false });
+                        await expect(formatRow(row, formatter)).resolves.toEqual(['a1']);
+                    });
+
                     it('should write the headers and first row', async () => {
                         const formatter = createFormatter({ headers: ['A', 'B'] });
                         await expect(formatRow(row, formatter)).resolves.toEqual(['A,B', '\na1,b1']);

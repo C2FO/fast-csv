@@ -3,6 +3,14 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [6.2.1](https://github.com/C2FO/fast-csv/compare/v6.2.0...v6.2.1) (2026-12-16)
+
+### Bug Fixes
+
+- **deps:** update dependency yargs to v17.7.3 ([#1286](https://github.com/C2FO/fast-csv/issues/1286)) ([05465ea](https://github.com/C2FO/fast-csv/commit/05465eaa85c3142c3134a5c5c725e02f0f9a51f3))
+- **format:** preserve custom escapes around embedded quotes and with quoting disabled ([#1343](https://github.com/C2FO/fast-csv/issues/1343)) ([6ca46dc](https://github.com/C2FO/fast-csv/commit/6ca46dcb681e2ed1e698829bf3c2b6941c6b54fb)), closes [#1342](https://github.com/C2FO/fast-csv/issues/1342)
+- **format:** preserve varying widths in headerless key-value rows ([#1354](https://github.com/C2FO/fast-csv/issues/1354)) ([d27efaa](https://github.com/C2FO/fast-csv/commit/d27efaab820dbfcaad16a5cf664c709acb28327b))
+
 # [6.2.0](https://github.com/C2FO/fast-csv/compare/v6.1.1...v6.2.0) (2026-12-15)
 
 ### Features

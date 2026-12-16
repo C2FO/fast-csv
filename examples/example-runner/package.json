@@ -1,6 +1,6 @@
 {
     "name": "example-runner",
-    "version": "5.0.8",
+    "version": "6.2.1",
     "private": true,
     "description": "Runs examples and checks output",
     "bin": {
@@ -12,6 +12,6 @@
         "globby": "11.1.0",
         "jest-diff": "30.5.2",
         "typescript": "5.9.3",
-        "yargs": "17.7.2"
+        "yargs": "17.7.3"
     }
 }

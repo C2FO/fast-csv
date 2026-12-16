@@ -164,6 +164,11 @@ export class RowFormatter<I extends Row, O extends Row> {
             });
         }
         if (RowFormatter.isRowHashArray(row)) {
+            if (!this.shouldWriteHeaders && this.formatterOptions.headers === null) {
+                return row.map(([, value]): string => {
+                    return value as string;
+                });
+            }
             return this.headers.map((header, i): string => {
                 const col = row[i] as unknown as string;
                 if (col) {

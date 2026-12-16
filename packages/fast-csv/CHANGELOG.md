@@ -3,6 +3,12 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [6.2.1](https://github.com/C2FO/fast-csv/compare/v6.2.0...v6.2.1) (2026-12-16)
+
+### Bug Fixes
+
+- **format:** preserve custom escapes around embedded quotes and with quoting disabled ([#1343](https://github.com/C2FO/fast-csv/issues/1343)) ([6ca46dc](https://github.com/C2FO/fast-csv/commit/6ca46dcb681e2ed1e698829bf3c2b6941c6b54fb)), closes [#1342](https://github.com/C2FO/fast-csv/issues/1342)
+
 # [6.2.0](https://github.com/C2FO/fast-csv/compare/v6.1.1...v6.2.0) (2026-12-15)
 
 ### Features
