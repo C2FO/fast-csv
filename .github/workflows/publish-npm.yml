@@ -109,12 +109,6 @@ jobs:
           LERNA_VERSION="$(node -p "require('./lerna.json').version")"
           [ "$TAG" = "$LERNA_VERSION" ] || { echo "Tag v$TAG does not match lerna.json version $LERNA_VERSION"; exit 1; }
 
-      # Staged publishing needs npm 12; Node 24 bundles npm 11.
-      - name: Install npm with staged publishing support
-        run: |
-          npm install -g npm@12.2.3
-          npm --version
-
       - run: pnpm install --frozen-lockfile --ignore-scripts
       - run: pnpm run build
 
@@ -123,6 +117,9 @@ jobs:
       - name: Stage packages for approval
         run: |
           set -euo pipefail
+          # npm 12 (staged publishing) is pinned in the lockfile; Node 24 bundles npm 11.
+          NPM12="$PWD/node_modules/.bin/npm"
+          "$NPM12" --version
           for dir in packages/format packages/parse packages/fast-csv; do
             name="$(node -p "require('./$dir/package.json').name")"
             version="$(node -p "require('./$dir/package.json').version")"
@@ -131,7 +128,7 @@ jobs:
               continue
             fi
             echo "Staging $name@$version"
-            (cd "$dir" && npm stage publish --access public --provenance)
+            (cd "$dir" && "$NPM12" stage publish --access public --provenance)
             echo "- staged \`$name@$version\`" >> "$GITHUB_STEP_SUMMARY"
           done
           echo "Approve in order (format, parse, fast-csv) with: npm stage list; npm stage approve <stage-id>" >> "$GITHUB_STEP_SUMMARY"
