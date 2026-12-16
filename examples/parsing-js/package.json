@@ -1,6 +1,6 @@
 {
     "name": "@fast-csv/parse-js-examples",
-    "version": "6.1.0",
+    "version": "6.2.1",
     "private": true,
     "description": "fast-csv parsing examples",
     "scripts": {

@@ -3,6 +3,12 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [6.2.1](https://github.com/C2FO/fast-csv/compare/v6.2.0...v6.2.1) (2026-12-16)
+
+### Bug Fixes
+
+- **deps:** update dependency yargs to v17.7.3 ([#1286](https://github.com/C2FO/fast-csv/issues/1286)) ([05465ea](https://github.com/C2FO/fast-csv/commit/05465eaa85c3142c3134a5c5c725e02f0f9a51f3))
+
 ## [5.0.8](https://github.com/C2FO/fast-csv/compare/v5.0.7...v5.0.8) (2026-10-05)
 
 **Note:** Version bump only for package example-runner

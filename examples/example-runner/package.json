@@ -1,6 +1,6 @@
 {
     "name": "example-runner",
-    "version": "5.0.8",
+    "version": "6.2.1",
     "private": true,
     "description": "Runs examples and checks output",
     "bin": {
