@@ -12,8 +12,6 @@ This policy covers `fast-csv`, `@fast-csv/parse`, and `@fast-csv/format`.
 
 Security fixes ship as **patch** releases on the supported line you use (for example **5.1.x** on 5.x, **6.2.x** on 6.x), matching each package's `engines` field.
 
-Release process for maintainers: [docs/releasing.md](./docs/releasing.md).
-
 Published advisories: [GHSA-5c2q-v5mr-xv2r](https://github.com/C2FO/fast-csv/security/advisories/GHSA-5c2q-v5mr-xv2r) (parse), [GHSA-3q6c-qv9x-gxgm](https://github.com/C2FO/fast-csv/security/advisories/GHSA-3q6c-qv9x-gxgm) (format).
 
 ## Reporting a Vulnerability
