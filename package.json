@@ -59,7 +59,7 @@
     "pnpm": {
         "overrides": {
             "@docusaurus/core>tinypool": "2.2.0",
-            "@istanbuljs/load-nyc-config>js-yaml": "4.3.2",
+            "@istanbuljs/load-nyc-config>js-yaml": "4.3.3",
             "@jest/reporters>glob": "14.0.7",
             "@npmcli/arborist>minimatch": "11.0.10",
             "@npmcli/map-workspaces>glob": "14.0.7",
