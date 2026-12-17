@@ -1,6 +1,6 @@
 {
     "name": "@fast-csv/formatting-ts-examples",
-    "version": "6.2.1",
+    "version": "6.2.3",
     "private": true,
     "description": "fast-csv formatting typescript examples",
     "scripts": {

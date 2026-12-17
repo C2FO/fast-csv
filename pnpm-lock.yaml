@@ -227,10 +227,10 @@ importers:
   packages/fast-csv:
     dependencies:
       '@fast-csv/format':
-        specifier: 6.2.1
+        specifier: 6.2.3
         version: link:../format
       '@fast-csv/parse':
-        specifier: 6.2.2
+        specifier: 6.2.3
         version: link:../parse
 
   packages/format:

@@ -1,6 +1,6 @@
 {
     "name": "@fast-csv/parse-ts-examples",
-    "version": "6.2.2",
+    "version": "6.2.3",
     "private": true,
     "description": "fast-csv parsing typescript examples",
     "scripts": {
