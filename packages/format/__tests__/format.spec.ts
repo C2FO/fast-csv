@@ -100,6 +100,19 @@ describe('.writeToString', () => {
             );
         });
 
+        it('should quote a final field that overlaps the next row delimiter', async () => {
+            const rows = [
+                ['first|', 'part|'],
+                ['second', 'a|b'],
+            ];
+            await expect(writeToString(rows, { rowDelimiter: '||' })).resolves.toBe('first|,"part|"||second,a|b');
+        });
+
+        it('should check whether a delimiter actually overlaps the end of the field', async () => {
+            const rows = [['partab'], ['parta']];
+            await expect(writeToString(rows, { rowDelimiter: 'aba' })).resolves.toBe('"partab"abaparta');
+        });
+
         it('should escape values that contain the alternate row delimiter', async () => {
             const rows = [
                 { a: 'a\t1', b: 'b1' },

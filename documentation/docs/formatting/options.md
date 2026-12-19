@@ -20,6 +20,10 @@ When specifying an alternate `delimiter` you may only pass in a single character
 
 Specify an alternate row delimiter (i.e `\r\n`). [Example](./examples.mdx#alternate-rowdelimiter)
 
+With a multi-character row delimiter, the formatter quotes a final field if the delimiter could start
+inside it. For example, with `rowDelimiter: '||'`, the last field `part|` is written as `"part|"` so its
+trailing pipe stays in the field. A value like `a|b` needs no quotes.
+
 ## quote
 
 **Type**: `string|boolean` **Default**: `'"'`

@@ -50,7 +50,7 @@ export class FieldFormatter<I extends Row, O extends Row> {
         return false;
     }
 
-    public format(field: string, fieldIndex: number, isHeader: boolean): string {
+    public format(field: string, fieldIndex: number, isHeader: boolean, isLastColumn = false): string {
         // skip numeric values (e.g. -5): they are legitimate data, not formulas. Anything else that
         // stringifies (strings, String objects, custom toString) is guarded.
         let preparedField = prefixFieldIfFormulaInjectionRisk(
@@ -73,6 +73,14 @@ export class FieldFormatter<I extends Row, O extends Row> {
         }
         if (hasEscape || this.ESCAPE_REGEXP.test(preparedField) || this.shouldQuote(fieldIndex, isHeader)) {
             return this.quoteField(preparedField);
+        }
+        const { rowDelimiter } = formatterOptions;
+        if (isLastColumn && rowDelimiter.length > 1) {
+            // A delimiter can start inside the last field, e.g. "part|" followed by "||".
+            const tail = preparedField.slice(1 - rowDelimiter.length);
+            if ((tail + rowDelimiter).indexOf(rowDelimiter) < tail.length) {
+                return this.quoteField(preparedField);
+            }
         }
         return preparedField;
     }

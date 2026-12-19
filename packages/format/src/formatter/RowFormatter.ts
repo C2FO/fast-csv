@@ -198,7 +198,7 @@ export class RowFormatter<I extends Row, O extends Row> {
     private formatColumns(columns: string[], isHeadersRow: boolean): string {
         const formattedCols = columns
             .map((field, i): string => {
-                return this.fieldFormatter.format(field, i, isHeadersRow);
+                return this.fieldFormatter.format(field, i, isHeadersRow, i === columns.length - 1);
             })
             .join(this.formatterOptions.delimiter);
         const { rowCount } = this;
