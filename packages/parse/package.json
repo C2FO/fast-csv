@@ -33,7 +33,8 @@
         "prepublishOnly": "pnpm run build",
         "build": "pnpm run clean && pnpm run compile",
         "clean": "rm -rf ./build && rm -rf tsconfig.tsbuildinfo",
-        "compile": "tsc"
+        "compile": "tsc",
+        "fuzz": "node fuzz/index.js"
     },
     "bugs": {
         "url": "https://github.com/C2FO/fast-csv/issues"

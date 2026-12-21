@@ -1,95 +1,164 @@
-const path = require('path');
-const fs = require('fs');
-const fastCsv = require('fast-csv');
+'use strict';
 
-function camelize(str) {
-    return str.replace(/_(.)/g, (a, b) => b.toUpperCase());
+const fs = require('node:fs');
+const path = require('node:path');
+const { Readable } = require('node:stream');
+const { isDeepStrictEqual, parseArgs } = require('node:util');
+const { performance } = require('node:perf_hooks');
+const current = require('../../packages/parse');
+
+const CHUNK_SIZE = 64 * 1024;
+
+function getScenarios() {
+    const scenarios = [];
+    for (const type of ['nonquoted', 'quoted']) {
+        for (const rows of [1000, 10000, 20000, 50000, 100000]) {
+            const file = path.join(__dirname, 'assets', `${rows}.${type}.csv`);
+            scenarios.push({ name: `${type} ${rows}`, rows, data: fs.readFileSync(file) });
+        }
+    }
+
+    const quotedValue = `${'long quoted field, '.repeat(128)}${'with escaped "quotes" '.repeat(64)}`;
+    const escapedValue = `"${quotedValue.replaceAll('"', '""')}"`;
+    const longCsv = `large,tag\n${Array.from({ length: 1000 }, (_, index) => `${escapedValue},row-${index}`).join('\n')}\n`;
+    scenarios.push({ name: 'long-quoted 1000', rows: 1000, data: Buffer.from(longCsv) });
+    return scenarios.map((scenario) => ({
+        ...scenario,
+        chunks: Array.from({ length: Math.ceil(scenario.data.length / CHUNK_SIZE) }, (_, index) =>
+            scenario.data.subarray(index * CHUNK_SIZE, Math.min((index + 1) * CHUNK_SIZE, scenario.data.length)),
+        ),
+    }));
 }
 
-const promisfyStream = (stream, expectedRows) => {
-    let count = 0;
-    return new Promise((res, rej) => {
-        stream
+function parseAll(parser, chunks) {
+    return parser.parseStream(Readable.from(chunks), { headers: true }).toArray();
+}
+
+function countRows(parser, chunks) {
+    return new Promise((resolve, reject) => {
+        let count = 0;
+        parser
+            .parseStream(Readable.from(chunks), { headers: true })
             .on('data', () => {
                 count += 1;
             })
-            .on('end', () => {
-                if (count !== expectedRows) {
-                    rej(new Error(`Error expected ${expectedRows} got ${count}`));
-                } else {
-                    res(() => {});
-                }
-            })
-            .on('error', rej);
+            .on('error', reject)
+            .on('end', () => resolve(count));
     });
-};
+}
 
-const benchmarkFastCsv = (type) => (num) => {
-    const file = path.resolve(__dirname, `./assets/${num}.${type}.csv`);
-    const stream = fs
-        .createReadStream(file)
-        .pipe(fastCsv.parse({ headers: true }))
-        .transform((data) => {
-            const ret = {};
-            ['first_name', 'last_name', 'email_address'].forEach((prop) => {
-                ret[camelize(prop)] = data[prop];
-            });
-            ret.address = data.address;
-            return ret;
-        });
-    return promisfyStream(stream, num);
-};
+function median(values) {
+    const sorted = [...values].sort((left, right) => left - right);
+    return sorted[Math.floor(sorted.length / 2)];
+}
 
-async function benchmarkRun(title, num, m) {
-    const start = new Date();
-    let runStart = start;
-    const howMany = 5;
-    for (let i = 0; i < howMany; i += 1) {
-        // eslint-disable-next-line no-await-in-loop
-        await m(num);
-        console.log('%s: RUN(%d lines) 1 %dms', title, num, new Date() - runStart);
-        runStart = new Date();
+async function measure(parser, chunks, expectedRows) {
+    const start = performance.now();
+    const count = await countRows(parser, chunks);
+    const elapsed = performance.now() - start;
+    if (count !== expectedRows) {
+        throw new Error(`Row count mismatch: expected ${expectedRows}, received ${count}`);
     }
-    console.log('%s: %dxAVG for %d lines %dms', title, howMany, num, (new Date() - start) / howMany);
-    return { howMany, avg: (new Date() - start) / howMany };
+    return elapsed;
 }
 
-function runBenchmarks(num, type, results) {
-    console.log(`\nRUNNING ${num}.${type}.csv benchmarks`, num);
-    return benchmarkRun('fast-csv', num, benchmarkFastCsv(type)).then(({ howMany, avg }) => {
-        results.push({ type, rows: num, runs: howMany, avg });
+function verifyRows(scenario, currentRows, baselineRows, verifyAll) {
+    if (currentRows.length !== scenario.rows || baselineRows.length !== scenario.rows) {
+        throw new Error(
+            `${scenario.name}: row count mismatch (expected ${scenario.rows}, current ${currentRows.length}, baseline ${baselineRows.length})`,
+        );
+    }
+    const indexes = verifyAll
+        ? Array.from({ length: scenario.rows }, (_, index) => index)
+        : [...new Set([0, scenario.rows - 1])];
+    for (const index of indexes) {
+        if (!isDeepStrictEqual(currentRows[index], baselineRows[index])) {
+            throw new Error(
+                `${scenario.name}: output mismatch at data row ${index + 1}\ncurrent: ${JSON.stringify(currentRows[index])}\nbaseline: ${JSON.stringify(baselineRows[index])}`,
+            );
+        }
+    }
+    return indexes.length;
+}
+
+function formatMs(value) {
+    return `${value.toFixed(2)} ms`;
+}
+
+async function main() {
+    if (Number(process.versions.node.split('.')[0]) < 22) {
+        throw new Error(`Node.js 22 or later is required; received ${process.version}`);
+    }
+    const { values } = parseArgs({
+        options: {
+            baseline: { type: 'string' },
+            runs: { type: 'string', default: '7' },
+            'verify-all': { type: 'boolean', default: false },
+        },
     });
-}
+    const runs = Number(values.runs);
+    if (!Number.isSafeInteger(runs) || runs < 1 || runs > 31) {
+        throw new Error('--runs must be an integer between 1 and 31');
+    }
+    if (values.baseline === '') {
+        throw new Error('--baseline must be a package directory or entry file');
+    }
+    const baseline = values.baseline ? require(path.resolve(values.baseline)) : null;
+    const scenarios = getScenarios();
+    const resultRows = [];
 
-function benchmarks(type) {
-    const results = [];
-    return runBenchmarks(1000, type, results)
-        .then(() => runBenchmarks(10000, type, results))
-        .then(() => runBenchmarks(20000, type, results))
-        .then(() => runBenchmarks(50000, type, results))
-        .then(() => runBenchmarks(100000, type, results))
-        .then(() => results);
-}
+    for (const scenario of scenarios) {
+        if (baseline) {
+            const currentRows = await parseAll(current, scenario.chunks);
+            const baselineRows = await parseAll(baseline, scenario.chunks);
+            const verifiedRows = verifyRows(scenario, currentRows, baselineRows, values['verify-all']);
+            console.log(
+                `${scenario.name}: verified ${verifiedRows}${values['verify-all'] ? '' : ' spot-check'} row(s)`,
+            );
+        }
 
-console.log('Starting Benchmarks');
-benchmarks('nonquoted')
-    .then((nonQuotedResults) => {
-        return benchmarks('quoted').then((quotedResults) => {
-            return [...nonQuotedResults, ...quotedResults];
+        // Warm each parser before interleaving timed runs so JIT and first-read effects are shared by both.
+        await measure(current, scenario.chunks, scenario.rows);
+        if (baseline) {
+            await measure(baseline, scenario.chunks, scenario.rows);
+        }
+        const currentTimes = [];
+        const baselineTimes = [];
+        for (let run = 0; run < runs; run += 1) {
+            const parsers = baseline && run % 2 === 0 ? [baseline, current] : [current, baseline].filter(Boolean);
+            for (const parser of parsers) {
+                // Deliberately interleave versions and reverse the first parser each run to reduce drift bias.
+                // eslint-disable-next-line no-await-in-loop
+                const elapsed = await measure(parser, scenario.chunks, scenario.rows);
+                if (parser === current) {
+                    currentTimes.push(elapsed);
+                } else {
+                    baselineTimes.push(elapsed);
+                }
+            }
+        }
+        const currentMedian = median(currentTimes);
+        const baselineMedian = baseline ? median(baselineTimes) : null;
+        resultRows.push({
+            scenario: scenario.name,
+            rows: scenario.rows,
+            baselineMedian,
+            currentMedian,
+            speedup: baselineMedian === null ? null : baselineMedian / currentMedian,
         });
-    })
-    .then((results) => {
-        const resultsTable = [
-            ['Type', 'Row Count', 'No. Runs', 'Avg'],
-            ['-', '-', '-', '-'],
-            ...results.map(({ type, rows, runs, avg }) => [type, rows, runs, `${avg}ms`]),
-        ]
-            .map((r) => `|${r.join('|')}|`)
-            .join('\n');
-        fs.writeFileSync(path.resolve(__dirname, 'README.md'), `## Benchmark Results\n\n${resultsTable}`);
-    })
-    .then(() => process.exit())
-    .catch((e) => {
-        console.error(e.stack);
-        return process.exit(1);
-    });
+    }
+
+    console.log(`\nInterleaved median of ${runs} timed run(s) per parser on Node ${process.version}`);
+    console.log('| Scenario | Rows | Baseline median | Current median | Speedup |');
+    console.log('| --- | ---: | ---: | ---: | ---: |');
+    for (const result of resultRows) {
+        console.log(
+            `| ${result.scenario} | ${result.rows} | ${result.baselineMedian === null ? '—' : formatMs(result.baselineMedian)} | ${formatMs(result.currentMedian)} | ${result.speedup === null ? '—' : `${result.speedup.toFixed(2)}×`} |`,
+        );
+    }
+}
+
+main().catch((error) => {
+    console.error(error.stack || error);
+    process.exitCode = 1;
+});
