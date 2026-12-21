@@ -164,4 +164,19 @@ If number is `> 0` then the specified number of **parsed** rows will be skipped.
 
 **Type**: `number` **Default**: `0`
 
-If number is `> 0` the specified number of lines will be skipped. [Example](./examples.mdx#skip-lines)
+If number is `> 0` the specified number of complete parsed records will be skipped before header processing. A newline inside a quoted field does not count as a separate record. With `headers: true`, the first record after the skipped records becomes the header. Use `skipRows` instead to retain the file's header while skipping data records. [Example](./examples.mdx#skip-lines)
+
+For a file containing a quoted multiline field, download this [four-record CSV fixture](https://spreadsheettoapp.ai/examples/csv-permit-status.csv). It has six physical lines, including its header, because the first data record's note spans two lines. To skip the header and that complete first record while supplying the column names explicitly:
+
+```js
+const { parseFile } = require('@fast-csv/parse');
+
+parseFile('csv-permit-status.csv', {
+    headers: ['permit_id', 'status', 'site', 'note'],
+    skipLines: 2,
+})
+    .on('error', console.error)
+    .on('data', (row) => console.log(row.permit_id));
+```
+
+The emitted identifiers are `7`, `0088`, and `0102`. Using `{ headers: true, skipRows: 1 }` produces the same three data records while retaining the header from the file.
