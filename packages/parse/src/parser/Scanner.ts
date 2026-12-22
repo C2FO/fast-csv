@@ -1,7 +1,21 @@
 import { ParserOptions } from '../ParserOptions';
 import { MaybeToken, Token } from './Token';
 
-const ROW_DELIMITER = /((?:\r\n)|\n|\r)/;
+const isWhitespace = (charCode: number): boolean => {
+    return (
+        (charCode >= 0x09 && charCode <= 0x0d) ||
+        charCode === 0x20 ||
+        charCode === 0xa0 ||
+        charCode === 0x1680 ||
+        (charCode >= 0x2000 && charCode <= 0x200a) ||
+        charCode === 0x2028 ||
+        charCode === 0x2029 ||
+        charCode === 0x202f ||
+        charCode === 0x205f ||
+        charCode === 0x3000 ||
+        charCode === 0xfeff
+    );
+};
 
 export interface ScannerArgs {
     line: string;
@@ -34,21 +48,28 @@ export class Scanner {
     }
 
     public get nextNonSpaceToken(): MaybeToken {
-        const { lineFromCursor } = this;
-        const regex = this.parserOptions.NEXT_TOKEN_REGEXP;
-        if (lineFromCursor.search(regex) === -1) {
+        const { line, lineLength, parserOptions } = this;
+        let startCursor = this.cursor;
+        while (startCursor < lineLength) {
+            const charCode = line.charCodeAt(startCursor);
+            if (charCode === 0x0d || charCode === 0x0a) {
+                const isCarriageReturn = charCode === 0x0d;
+                const isCrLf = isCarriageReturn && line.charCodeAt(startCursor + 1) === 0x0a;
+                const token = isCrLf ? '\r\n' : isCarriageReturn ? '\r' : '\n';
+                return new Token({ token, startCursor, endCursor: startCursor + token.length - 1 });
+            }
+            if (line[startCursor] === parserOptions.delimiter || !isWhitespace(charCode)) {
+                break;
+            }
+            startCursor += 1;
+        }
+        if (startCursor >= lineLength) {
             return null;
         }
-        const match = regex.exec(lineFromCursor);
-        if (match == null) {
-            return null;
-        }
-        const token = match[1];
-        const startCursor = this.cursor + (match.index || 0);
         return new Token({
-            token,
+            token: line[startCursor],
             startCursor,
-            endCursor: startCursor + token.length - 1,
+            endCursor: startCursor,
         });
     }
 
@@ -65,19 +86,22 @@ export class Scanner {
     }
 
     public get lineFromCursor(): string {
-        return this.line.substr(this.cursor);
+        return this.line.slice(this.cursor);
     }
 
     public advancePastLine(): Scanner | null {
-        const match = ROW_DELIMITER.exec(this.lineFromCursor);
-        if (!match) {
-            if (this.hasMoreData) {
-                return null;
+        const { line, lineLength } = this;
+        for (let cursor = this.cursor; cursor < lineLength; cursor += 1) {
+            const charCode = line.charCodeAt(cursor);
+            if (charCode === 0x0d || charCode === 0x0a) {
+                this.cursor = cursor + (charCode === 0x0d && line.charCodeAt(cursor + 1) === 0x0a ? 2 : 1);
+                return this;
             }
-            this.cursor = this.lineLength;
-            return this;
         }
-        this.cursor += (match.index || 0) + match[0].length;
+        if (this.hasMoreData) {
+            return null;
+        }
+        this.cursor = lineLength;
         return this;
     }
 

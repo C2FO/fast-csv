@@ -573,6 +573,14 @@ describe('QuotedColumnParser', () => {
             });
         });
 
+        it('should preserve quoted values when both quote and escape characters are customized', () => {
+            const line = '$left\\$middle\\\\right$';
+            const { scanner, col } = parse(line, true, { quote: '$', escape: '\\' });
+
+            expect(col).toBe('left$middle\\right');
+            expect(scanner.lineFromCursor).toBe('');
+        });
+
         describe('trim options', () => {
             it('should trim the item', () => {
                 const line = '"   hello   "';

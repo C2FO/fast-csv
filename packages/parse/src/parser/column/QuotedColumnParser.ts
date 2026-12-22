@@ -45,47 +45,70 @@ export class QuotedColumnParser {
 
     private gatherDataBetweenQuotes(scanner: Scanner): DataBetweenQuotes {
         const { parserOptions } = this;
-        let foundStartingQuote = false;
-        let foundClosingQuote = false;
-        const characters = [];
-        let nextToken: Token | null = scanner.nextCharacterToken;
-        for (; !foundClosingQuote && nextToken !== null; nextToken = scanner.nextCharacterToken) {
-            const isQuote = Token.isTokenQuote(nextToken, parserOptions);
-            // ignore first quote
-            if (!foundStartingQuote && isQuote) {
-                foundStartingQuote = true;
-            } else if (foundStartingQuote) {
-                if (Token.isTokenEscapeCharacter(nextToken, parserOptions)) {
-                    // advance past the escape character so we can get the next one in line
-                    scanner.advancePastToken(nextToken);
-                    const tokenFollowingEscape = scanner.nextCharacterToken;
-                    // if the character following the escape is a quote character then just add
-                    // the quote and advance to that character
-                    if (
-                        tokenFollowingEscape !== null &&
-                        (Token.isTokenQuote(tokenFollowingEscape, parserOptions) ||
-                            Token.isTokenEscapeCharacter(tokenFollowingEscape, parserOptions))
-                    ) {
-                        characters.push(tokenFollowingEscape.token);
-                        nextToken = tokenFollowingEscape;
-                    } else if (isQuote) {
-                        // if the escape is also a quote then we found our closing quote and finish early
-                        foundClosingQuote = true;
-                    } else {
-                        // other wise add the escape token to the characters since it wast escaping anything
-                        characters.push(nextToken.token);
-                    }
-                } else if (isQuote) {
-                    // we found our closing quote!
-                    foundClosingQuote = true;
-                } else {
-                    // add the token to the characters
-                    characters.push(nextToken.token);
-                }
-            }
-            scanner.advancePastToken(nextToken);
+        const { line, lineLength } = scanner;
+        const { quote, escapeChar } = parserOptions;
+        const characters: string[] = [];
+
+        // The public parser compares individual UTF-16 code units to quote characters. Preserve that behavior for
+        // non-single-character options rather than allowing indexOf to match them as a sequence.
+        if (typeof quote !== 'string' || quote.length !== 1) {
+            scanner.advanceTo(lineLength);
+            return { col: this.columnFormatter.format(''), foundClosingQuote: false };
         }
-        return { col: this.columnFormatter.format(characters.join('')), foundClosingQuote };
+
+        const startingQuote = line.indexOf(quote, scanner.cursor);
+        if (startingQuote === -1) {
+            scanner.advanceTo(lineLength);
+            return { col: this.columnFormatter.format(''), foundClosingQuote: false };
+        }
+
+        let cursor = startingQuote + 1;
+        let valueStart = cursor;
+        let foundClosingQuote = false;
+        let hasEscapes = false;
+
+        while (cursor < lineLength) {
+            const character = line[cursor];
+            if (escapeChar === quote && character === quote) {
+                if (line[cursor + 1] === quote) {
+                    characters.push(line.slice(valueStart, cursor), quote);
+                    hasEscapes = true;
+                    cursor += 2;
+                    valueStart = cursor;
+                    continue;
+                }
+                foundClosingQuote = true;
+                break;
+            }
+            if (typeof escapeChar === 'string' && escapeChar.length === 1 && character === escapeChar) {
+                const characterFollowingEscape = line[cursor + 1];
+                if (characterFollowingEscape === quote || characterFollowingEscape === escapeChar) {
+                    characters.push(line.slice(valueStart, cursor), characterFollowingEscape);
+                    hasEscapes = true;
+                    cursor += 2;
+                    valueStart = cursor;
+                    continue;
+                }
+                cursor += 1;
+                continue;
+            }
+            if (character === quote) {
+                foundClosingQuote = true;
+                break;
+            }
+            cursor += 1;
+        }
+        if (foundClosingQuote) {
+            scanner.advanceTo(cursor + 1);
+            if (hasEscapes) {
+                characters.push(line.slice(valueStart, cursor));
+            }
+        }
+        if (!foundClosingQuote) {
+            scanner.advanceTo(lineLength);
+        }
+        const col = hasEscapes ? characters.join('') : line.slice(startingQuote + 1, cursor);
+        return { col: this.columnFormatter.format(col), foundClosingQuote };
     }
 
     private checkForMalformedColumn(scanner: Scanner): void {
