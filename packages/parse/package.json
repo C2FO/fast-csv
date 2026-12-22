@@ -34,7 +34,8 @@
         "build": "pnpm run clean && pnpm run compile",
         "clean": "rm -rf ./build && rm -rf tsconfig.tsbuildinfo",
         "compile": "tsc",
-        "fuzz": "node fuzz/index.js"
+        "fuzz": "node fuzz/index.js",
+        "test:memory": "node --expose-gc fuzz/memory.js"
     },
     "bugs": {
         "url": "https://github.com/C2FO/fast-csv/issues"

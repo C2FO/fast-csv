@@ -91,21 +91,17 @@ export class Scanner {
 
     public advancePastLine(): Scanner | null {
         const { line, lineLength } = this;
-        const carriageReturnIndex = line.indexOf('\r', this.cursor);
-        const lineFeedIndex = line.indexOf('\n', this.cursor);
-        if (carriageReturnIndex === -1 && lineFeedIndex === -1) {
-            if (this.hasMoreData) {
-                return null;
+        for (let cursor = this.cursor; cursor < lineLength; cursor += 1) {
+            const charCode = line.charCodeAt(cursor);
+            if (charCode === 0x0d || charCode === 0x0a) {
+                this.cursor = cursor + (charCode === 0x0d && line.charCodeAt(cursor + 1) === 0x0a ? 2 : 1);
+                return this;
             }
-            this.cursor = lineLength;
-            return this;
         }
-        const delimiterIndex =
-            carriageReturnIndex !== -1 && (lineFeedIndex === -1 || carriageReturnIndex < lineFeedIndex)
-                ? carriageReturnIndex
-                : lineFeedIndex;
-        const isCarriageReturn = line.charCodeAt(delimiterIndex) === 0x0d;
-        this.cursor = delimiterIndex + (isCarriageReturn && line.charCodeAt(delimiterIndex + 1) === 0x0a ? 2 : 1);
+        if (this.hasMoreData) {
+            return null;
+        }
+        this.cursor = lineLength;
         return this;
     }
 

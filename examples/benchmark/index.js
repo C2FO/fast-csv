@@ -22,23 +22,37 @@ function getScenarios() {
     const escapedValue = `"${quotedValue.replaceAll('"', '""')}"`;
     const longCsv = `large,tag\n${Array.from({ length: 1000 }, (_, index) => `${escapedValue},row-${index}`).join('\n')}\n`;
     scenarios.push({ name: 'long-quoted 1000', rows: 1000, data: Buffer.from(longCsv) });
+    for (const [label, eol] of [
+        ['LF', '\n'],
+        ['CR', '\r'],
+        ['CRLF', '\r\n'],
+    ]) {
+        const data = Buffer.from('a,b' + eol + ('#comment' + eol).repeat(100000) + '1,2' + eol);
+        const scenario = { rows: 1, data, options: { headers: true, comment: '#', ignoreEmpty: true } };
+        scenarios.push({ ...scenario, name: 'comments-' + label + ' 100000 (64KiB)' });
+        scenarios.push({ ...scenario, name: 'comments-' + label + ' 100000 (whole)', chunks: [data] });
+    }
+
     return scenarios.map((scenario) => ({
         ...scenario,
-        chunks: Array.from({ length: Math.ceil(scenario.data.length / CHUNK_SIZE) }, (_, index) =>
-            scenario.data.subarray(index * CHUNK_SIZE, Math.min((index + 1) * CHUNK_SIZE, scenario.data.length)),
-        ),
+        options: scenario.options || { headers: true },
+        chunks:
+            scenario.chunks ||
+            Array.from({ length: Math.ceil(scenario.data.length / CHUNK_SIZE) }, (_, index) =>
+                scenario.data.subarray(index * CHUNK_SIZE, Math.min((index + 1) * CHUNK_SIZE, scenario.data.length)),
+            ),
     }));
 }
 
-function parseAll(parser, chunks) {
-    return parser.parseStream(Readable.from(chunks), { headers: true }).toArray();
+function parseAll(parser, chunks, options) {
+    return parser.parseStream(Readable.from(chunks), options).toArray();
 }
 
-function countRows(parser, chunks) {
+function countRows(parser, chunks, options) {
     return new Promise((resolve, reject) => {
         let count = 0;
         parser
-            .parseStream(Readable.from(chunks), { headers: true })
+            .parseStream(Readable.from(chunks), options)
             .on('data', () => {
                 count += 1;
             })
@@ -52,9 +66,9 @@ function median(values) {
     return sorted[Math.floor(sorted.length / 2)];
 }
 
-async function measure(parser, chunks, expectedRows) {
+async function measure(parser, chunks, expectedRows, options) {
     const start = performance.now();
-    const count = await countRows(parser, chunks);
+    const count = await countRows(parser, chunks, options);
     const elapsed = performance.now() - start;
     if (count !== expectedRows) {
         throw new Error(`Row count mismatch: expected ${expectedRows}, received ${count}`);
@@ -109,8 +123,8 @@ async function main() {
 
     for (const scenario of scenarios) {
         if (baseline) {
-            const currentRows = await parseAll(current, scenario.chunks);
-            const baselineRows = await parseAll(baseline, scenario.chunks);
+            const currentRows = await parseAll(current, scenario.chunks, scenario.options);
+            const baselineRows = await parseAll(baseline, scenario.chunks, scenario.options);
             const verifiedRows = verifyRows(scenario, currentRows, baselineRows, values['verify-all']);
             console.log(
                 `${scenario.name}: verified ${verifiedRows}${values['verify-all'] ? '' : ' spot-check'} row(s)`,
@@ -118,9 +132,9 @@ async function main() {
         }
 
         // Warm each parser before interleaving timed runs so JIT and first-read effects are shared by both.
-        await measure(current, scenario.chunks, scenario.rows);
+        await measure(current, scenario.chunks, scenario.rows, scenario.options);
         if (baseline) {
-            await measure(baseline, scenario.chunks, scenario.rows);
+            await measure(baseline, scenario.chunks, scenario.rows, scenario.options);
         }
         const currentTimes = [];
         const baselineTimes = [];
@@ -129,7 +143,7 @@ async function main() {
             for (const parser of parsers) {
                 // Deliberately interleave versions and reverse the first parser each run to reduce drift bias.
                 // eslint-disable-next-line no-await-in-loop
-                const elapsed = await measure(parser, scenario.chunks, scenario.rows);
+                const elapsed = await measure(parser, scenario.chunks, scenario.rows, scenario.options);
                 if (parser === current) {
                     currentTimes.push(elapsed);
                 } else {

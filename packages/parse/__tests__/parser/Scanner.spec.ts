@@ -142,11 +142,39 @@ describe('Scanner', () => {
             expect(scanner.lineFromCursor).toBe('lo');
         });
 
+        it.each(['\n', '\r', '\r\n'])('should skip consecutive lines separated by %j', (eol) => {
+            const scanner = getScanner(['#first', '#second', 'value'].join(eol), true);
+
+            scanner.advancePastLine();
+            expect(scanner.lineFromCursor).toBe(['#second', 'value'].join(eol));
+            scanner.advancePastLine();
+            expect(scanner.lineFromCursor).toBe('value');
+        });
+
+        it('should stop at the first line ending when later lines use other endings', () => {
+            const scanner = getScanner('#first\n#second\r#third\r\nvalue', true);
+
+            scanner.advancePastLine();
+            expect(scanner.lineFromCursor).toBe('#second\r#third\r\nvalue');
+            scanner.advancePastLine();
+            expect(scanner.lineFromCursor).toBe('#third\r\nvalue');
+            scanner.advancePastLine();
+            expect(scanner.lineFromCursor).toBe('value');
+        });
+
         it('should preserve a final line when a delimiter may still arrive', () => {
             const scanner = getScanner('hello', true);
 
             expect(scanner.advancePastLine()).toBeNull();
             expect(scanner.lineFromCursor).toBe('hello');
+        });
+
+        it('should preserve a nonzero cursor when the final line is incomplete', () => {
+            const scanner = getScanner('old\n#pending', true, 4);
+
+            expect(scanner.advancePastLine()).toBeNull();
+            expect(scanner.cursor).toBe(4);
+            expect(scanner.lineFromCursor).toBe('#pending');
         });
 
         it('should consume the final line when no more data is available', () => {
