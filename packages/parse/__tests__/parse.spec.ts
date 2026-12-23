@@ -25,6 +25,13 @@ describe('.parseFile', () => {
 });
 
 describe('.parseString', () => {
+    it.each(['utf16le', 'latin1'])('should parse a string with %s encoding', (encoding) => {
+        const csv = 'name,city\r\n"Muñoz, Ana",Zürich';
+        return expectParsed(collectData(parseString(csv, { headers: true, encoding })), [
+            { name: 'Muñoz, Ana', city: 'Zürich' },
+        ]);
+    });
+
     it('should accept a csv string', () => {
         return expectParsed(
             collectData(parseString(withHeaders.content as string, { headers: true })),
