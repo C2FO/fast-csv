@@ -87,7 +87,7 @@
             "nx>minimatch": "11.0.10",
             "nx>semver": "7.8.6",
             "nx>smol-toml": "1.9.1",
-            "postcss-calc>postcss-selector-parser": "7.1.7",
+            "postcss-calc>postcss-selector-parser": "7.1.8",
             "postcss-discard-unused>postcss-selector-parser": "7.1.6",
             "postcss-merge-rules>postcss-selector-parser": "7.1.6",
             "postcss-minify-selectors>postcss-selector-parser": "7.1.6",
