@@ -95,7 +95,7 @@
             "serialize-javascript": "7.1.4",
             "sockjs>faye-websocket": "0.12.0",
             "sockjs>websocket-driver": "0.8.3",
-            "stylehacks>postcss-selector-parser": "7.1.6",
+            "stylehacks>postcss-selector-parser": "7.1.8",
             "svgo>css-what": "8.1.0",
             "test-exclude>glob": "14.0.7",
             "test-exclude>minimatch": "11.0.10",
