@@ -9,7 +9,7 @@ overrides:
   '@istanbuljs/load-nyc-config>js-yaml': 4.3.2
   '@jest/reporters>glob': 14.0.7
   '@npmcli/arborist>minimatch': 11.0.10
-  '@npmcli/map-workspaces>glob': 14.0.7
+  '@npmcli/map-workspaces>glob': 14.0.9
   '@npmcli/map-workspaces>minimatch': 11.0.10
   '@npmcli/package-json>glob': 14.0.7
   '@nx/devkit>minimatch': 11.0.10
@@ -4888,6 +4888,10 @@ packages:
 
   glob@14.0.7:
     resolution: {integrity: sha512-ob8P0VbyEjcLG2ycNYmzYhZj65kkcN5b7tt5moGhTq3rkXtuU8MB+i0GIzPtLnSHVF2DkK4M+nQRojDvsOGVJw==}
+    engines: {node: 18 || 20 || >=22}
+
+  glob@14.0.9:
+    resolution: {integrity: sha512-b/6Wnp44YaDWEjgsUduPeOq2X/1/ZvhRpSOwKI5+QpCtLKGpCydMXuQDcmiqFOVosTOoI+g7vXwZrmpz9bU9Lw==}
     engines: {node: 18 || 20 || >=22}
 
   global-directory@5.0.0:
@@ -11766,7 +11770,7 @@ snapshots:
     dependencies:
       '@npmcli/name-from-folder': 4.0.0
       '@npmcli/package-json': 7.0.2
-      glob: 14.0.7
+      glob: 14.0.9
       minimatch: 11.0.10
 
   '@npmcli/metavuln-calculator@9.0.3':
@@ -14791,6 +14795,12 @@ snapshots:
   glob-to-regexp@0.4.1: {}
 
   glob@14.0.7:
+    dependencies:
+      minimatch: 11.0.10
+      minipass: 7.1.3
+      path-scurry: 3.0.0
+
+  glob@14.0.9:
     dependencies:
       minimatch: 11.0.10
       minipass: 7.1.3
