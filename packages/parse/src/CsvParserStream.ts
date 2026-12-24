@@ -87,12 +87,13 @@ export class CsvParserStream<I extends Row, O extends Row> extends Transform {
             const { lines } = this;
             const chunk = this.decoder.write(data);
             const newLine = lines + chunk;
-            this.assertWithinBufferedLimit(newLine);
-            if (this.shouldDeferParse(lines, chunk, newLine)) {
+            // Text over the limit may still hold complete rows, so parse it before deciding.
+            if (this.shouldDeferParse(lines, chunk, newLine) && !this.exceedsBufferedLimit(newLine)) {
                 this.lines = newLine;
                 return wrappedCallback();
             }
             const rows = this.parse(newLine, true);
+            this.assertWithinBufferedLimit(this.lines);
             this.stalledLength = rows.length === 0 ? this.lines.length : 0;
             return this.processRows(rows, wrappedCallback);
         } catch (e) {
@@ -116,14 +117,16 @@ export class CsvParserStream<I extends Row, O extends Row> extends Transform {
         }
     }
 
+    private exceedsBufferedLimit(buffer: string): boolean {
+        const { maxBufferedBytes, encoding } = this.parserOptions;
+        return maxBufferedBytes > 0 && Buffer.byteLength(buffer, encoding) > maxBufferedBytes;
+    }
+
     private assertWithinBufferedLimit(buffer: string): void {
-        const { maxBufferedBytes } = this.parserOptions;
-        if (maxBufferedBytes <= 0) {
-            return;
-        }
-        const size = Buffer.byteLength(buffer, this.parserOptions.encoding);
-        if (size > maxBufferedBytes) {
-            throw new Error(`Parse Error: buffered row exceeds maxBufferedBytes (${maxBufferedBytes})`);
+        if (this.exceedsBufferedLimit(buffer)) {
+            throw new Error(
+                `Parse Error: buffered row exceeds maxBufferedBytes (${this.parserOptions.maxBufferedBytes})`,
+            );
         }
     }
 
