@@ -29,6 +29,18 @@ describe('ParserOptions', () => {
             expect(createOptions({ delimiter: '\\' }).delimiter).toBe('\\');
             expect(createOptions({ delimiter: '\\' }).escapedDelimiter).toBe('\\\\');
         });
+
+        it('should reject an empty delimiter', () => {
+            expect(() => {
+                createOptions({ delimiter: '' });
+            }).toThrow('delimiter option must be one character long');
+        });
+
+        it('should reject a multi-character delimiter', () => {
+            expect(() => {
+                createOptions({ delimiter: ';;' });
+            }).toThrow('delimiter option must be one character long');
+        });
     });
 
     describe('#strictColumnHandling', () => {
@@ -49,6 +61,22 @@ describe('ParserOptions', () => {
         it('should accept an alternate quote', () => {
             expect(createOptions({ quote: '$' }).quote).toBe('$');
         });
+
+        it('should accept a null quote to disable quoting', () => {
+            expect(createOptions({ quote: null }).quote).toBeNull();
+        });
+
+        it('should reject an empty quote', () => {
+            expect(() => {
+                createOptions({ quote: '' });
+            }).toThrow('quote option must be one character long');
+        });
+
+        it('should reject a multi-character quote', () => {
+            expect(() => {
+                createOptions({ quote: 'ab' });
+            }).toThrow('quote option must be one character long');
+        });
     });
 
     describe('#escapeChar', () => {
@@ -63,6 +91,18 @@ describe('ParserOptions', () => {
         it('should accept an alternate escape', () => {
             expect(createOptions({ escape: '%' }).escapeChar).toBe('%');
         });
+
+        it('should reject an empty escape', () => {
+            expect(() => {
+                createOptions({ escape: '' });
+            }).toThrow('escape option must be one character long');
+        });
+
+        it('should reject a multi-character escape', () => {
+            expect(() => {
+                createOptions({ escape: 'ab' });
+            }).toThrow('escape option must be one character long');
+        });
     });
 
     describe('#comment', () => {
@@ -72,6 +112,18 @@ describe('ParserOptions', () => {
 
         it('should accept a comment character', () => {
             expect(createOptions({ comment: '#' }).comment).toBe('#');
+        });
+
+        it('should reject an empty comment', () => {
+            expect(() => {
+                createOptions({ comment: '' });
+            }).toThrow('comment option must be one character long');
+        });
+
+        it('should reject a multi-character comment', () => {
+            expect(() => {
+                createOptions({ comment: '##' });
+            }).toThrow('comment option must be one character long');
         });
     });
 
