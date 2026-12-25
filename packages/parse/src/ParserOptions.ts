@@ -81,8 +81,20 @@ export class ParserOptions {
 
     public constructor(opts?: ParserOptionsArgs) {
         Object.assign(this, opts || {});
-        if (this.delimiter.length > 1) {
-            throw new Error('delimiter option must be one character long');
+        // The scanner compares single-character tokens against these options, so an
+        // empty or multi-character value can never match (an empty delimiter makes
+        // NEXT_TOKEN_REGEXP match the empty string and the parser never advances).
+        const singleCharacterOptions: [string, string | null][] = [
+            ['delimiter', this.delimiter],
+            ['quote', this.quote],
+            ['escape', this.escape],
+            ['comment', this.comment],
+        ];
+        for (const [name, value] of singleCharacterOptions) {
+            const isInvalid = name === 'delimiter' ? value?.length !== 1 : value != null && value.length !== 1;
+            if (isInvalid) {
+                throw new Error(`${name} option must be one character long`);
+            }
         }
         this.escapedDelimiter = escapeRegExp(this.delimiter);
         this.escapeChar = this.escape ?? this.quote;
