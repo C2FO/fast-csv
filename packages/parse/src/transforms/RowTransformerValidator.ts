@@ -26,25 +26,63 @@ export class RowTransformerValidator<I extends Row, O extends Row> {
                 return cb(null, transformed);
             };
         }
-        return transformFunction;
+        return (row: I, cb: RowTransformCallback<O>): void => {
+            let cbCalled = false;
+            try {
+                transformFunction(row, (err, transformedRow): void => {
+                    if (cbCalled) {
+                        return;
+                    }
+                    cbCalled = true;
+                    cb(err, transformedRow);
+                });
+            } catch (e) {
+                if (cbCalled) {
+                    throw e;
+                }
+                cbCalled = true;
+                cb(e);
+            }
+        };
     }
 
     private static createValidator<R extends Row>(validateFunction: RowValidate<R>): RowValidator<R> {
         if (isSyncValidate(validateFunction)) {
             return (row: R, cb: RowValidatorCallback<R>): void => {
-                cb(null, { row, isValid: validateFunction(row) });
+                let isValid = false;
+                try {
+                    isValid = validateFunction(row);
+                } catch (e) {
+                    return cb(e);
+                }
+                return cb(null, { row, isValid });
             };
         }
         return (row: R, cb: RowValidatorCallback<R>): void => {
-            validateFunction(row, (err, isValid, reason): void => {
-                if (err) {
-                    return cb(err);
+            let cbCalled = false;
+            try {
+                validateFunction(row, (err, isValid, reason): void => {
+                    if (cbCalled) {
+                        return;
+                    }
+                    cbCalled = true;
+                    if (err) {
+                        cb(err);
+                        return;
+                    }
+                    if (isValid) {
+                        cb(null, { row, isValid, reason });
+                        return;
+                    }
+                    cb(null, { row, isValid: false, reason });
+                });
+            } catch (e) {
+                if (cbCalled) {
+                    throw e;
                 }
-                if (isValid) {
-                    return cb(null, { row, isValid, reason });
-                }
-                return cb(null, { row, isValid: false, reason });
-            });
+                cbCalled = true;
+                cb(e);
+            }
         };
     }
 

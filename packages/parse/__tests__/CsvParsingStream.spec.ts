@@ -746,6 +746,40 @@ describe('CsvParserStream', () => {
             });
         });
 
+        it('should propagate sync validator thrown errors after an async transform', () => {
+            return new Promise((res, rej) => {
+                write(withHeaders);
+                const stream = parseFile(withHeaders.path, { headers: true })
+                    .transform((row, next) => {
+                        setImmediate(() => {
+                            next(null, row);
+                        });
+                    })
+                    // eslint-disable-next-line @typescript-eslint/no-unused-vars
+                    .validate((row: Row) => {
+                        throw new Error('Validation ERROR after async transform');
+                    });
+                expectErrorEvent(stream, 'Validation ERROR after async transform', res, rej);
+            });
+        });
+
+        it('should propagate async validator thrown errors after an async transform', () => {
+            return new Promise((res, rej) => {
+                write(withHeaders);
+                const stream = parseFile(withHeaders.path, { headers: true })
+                    .transform((row, next) => {
+                        setImmediate(() => {
+                            next(null, row);
+                        });
+                    })
+                    // eslint-disable-next-line @typescript-eslint/no-unused-vars
+                    .validate((row: Row, next) => {
+                        throw new Error('Async validation ERROR after async transform');
+                    });
+                expectErrorEvent(stream, 'Async validation ERROR after async transform', res, rej);
+            });
+        });
+
         it('should throw an error if validate is not called with a function', () => {
             expect(() => {
                 // @ts-ignore
