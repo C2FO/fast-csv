@@ -1,5 +1,6 @@
 import { promisify } from 'util';
 import { Writable } from 'stream';
+import { pipeline } from 'stream/promises';
 import * as fs from 'fs';
 import { Row } from './types';
 import { FormatterOptions, FormatterOptionsArgs } from './FormatterOptions';
@@ -32,7 +33,7 @@ export const write = <I extends Row, O extends Row>(
             csvStream.end();
         })
         .catch((err): void => {
-            csvStream.emit('error', err);
+            csvStream.destroy(err);
         });
     return csvStream;
 };
@@ -45,7 +46,7 @@ export const writeToStream = <T extends NodeJS.WritableStream, I extends Row, O 
     return write(rows, options).pipe(ws);
 };
 
-export const writeToBuffer = <I extends Row, O extends Row>(
+export const writeToBuffer = async <I extends Row, O extends Row>(
     rows: I[],
     opts: FormatterOptionsArgs<I, O> = {},
 ): Promise<Buffer> => {
@@ -56,12 +57,8 @@ export const writeToBuffer = <I extends Row, O extends Row>(
             writeCb();
         },
     });
-    return new Promise((res, rej): void => {
-        ws.on('error', rej).on('finish', (): void => {
-            return res(Buffer.concat(buffers));
-        });
-        write(rows, opts).pipe(ws);
-    });
+    await pipeline(write(rows, opts), ws);
+    return Buffer.concat(buffers);
 };
 
 export const writeToString = <I extends Row, O extends Row>(
