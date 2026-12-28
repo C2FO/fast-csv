@@ -183,6 +183,7 @@ Write an array of values to the specified path
 <TabItem value="ts">
 
 ```ts
+import * as path from 'path';
 import { writeToPath } from '@fast-csv/format';
 
 const rows = [
@@ -199,6 +200,7 @@ writeToPath(path.resolve(__dirname, 'tmp.csv'), rows)
 <TabItem value="js">
 
 ```js
+const path = require('path');
 const { writeToPath } = require('@fast-csv/format');
 
 const rows = [
