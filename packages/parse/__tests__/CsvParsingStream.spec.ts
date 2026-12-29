@@ -4,6 +4,7 @@ import {
     ParserOptions,
     CsvParserStream,
     parseFile,
+    parseString,
     ParserOptionsArgs,
     Row,
     RowMap,
@@ -28,6 +29,7 @@ import {
     PathAndContent,
     ParseResults,
     expectParsed,
+    collectData,
     parseContentAndCollectFromStream,
     write,
     duplicateHeaders,
@@ -482,6 +484,15 @@ describe('CsvParserStream', () => {
                     }),
                     expected,
                 );
+            });
+
+            it('should skip rows with extra columns before checking their width', async () => {
+                const stream = parseString('name,amount\nnotes,ignored,extra\nMay,0', {
+                    headers: true,
+                    skipRows: 1,
+                });
+
+                await expectParsed(collectData(stream), [{ name: 'May', amount: '0' }]);
             });
 
             describe('strict column handling', () => {
