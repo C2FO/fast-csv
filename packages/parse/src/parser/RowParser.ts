@@ -60,7 +60,8 @@ export class RowParser {
     private getStartToken(scanner: Scanner, columns: RowArray<string>): MaybeToken {
         const currentToken = scanner.nextNonSpaceToken;
         if (currentToken !== null && Token.isTokenDelimiter(currentToken, this.parserOptions)) {
-            columns.push('');
+            // the first column may hold spaces only, which are part of its value
+            columns.push(this.columnParser.nonQuotedColumnParser.parse(scanner) as string);
             return scanner.nextNonSpaceToken;
         }
         return currentToken;

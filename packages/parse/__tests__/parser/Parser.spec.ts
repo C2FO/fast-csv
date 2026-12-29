@@ -58,6 +58,16 @@ describe('Parser', () => {
                 });
             });
 
+            it('should keep a first column that holds spaces only', () => {
+                expect(parse('  ,a\n \t,b', false, createParser({ delimiter: ',' }))).toEqual({
+                    line: '',
+                    rows: [
+                        ['  ', 'a'],
+                        [' \t', 'b'],
+                    ],
+                });
+            });
+
             it('should parse a block of CSV text with a trailing delimiter', () => {
                 const data = 'first_name,last_name,email_address,empty\nFirst1,Last1,email1@email.com,\n';
                 const myParser = createParser({ delimiter: ',' });
