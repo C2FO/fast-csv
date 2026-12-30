@@ -39,7 +39,7 @@
         "url": "https://github.com/C2FO/fast-csv/issues"
     },
     "devDependencies": {
-        "@types/node": "24.19.2",
+        "@types/node": "24.19.5",
         "@types/sinon": "21.0.1",
         "sinon": "22.0.0"
     }
