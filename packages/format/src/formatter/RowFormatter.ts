@@ -177,9 +177,8 @@ export class RowFormatter<I extends Row, O extends Row> {
                 return '';
             });
         }
-        // if its a one dimensional array and headers were not provided
-        // then just return the row
-        if (RowFormatter.isRowArray(row) && !this.shouldWriteHeaders) {
+        // Explicit headers still set the row width when appending without a header row.
+        if (RowFormatter.isRowArray(row) && !this.shouldWriteHeaders && this.formatterOptions.headers === null) {
             return row;
         }
         return this.headers.map((header, i): string => {

@@ -137,6 +137,12 @@ describe('RowFormatter', () => {
                         await expect(formatRow(columnsRow, formatter)).resolves.toEqual(['A,B,no_field', '\na1,b1,']);
                     });
 
+                    it('should keep the provided width when appending without writing headers', async () => {
+                        const formatter = createFormatter({ headers: headerRow, writeHeaders: false });
+                        await expect(formatRow([...columnsRow, 'extra'], formatter)).resolves.toEqual(['a1,b1']);
+                        await expect(formatRow(['a2'], formatter)).resolves.toEqual(['\na2,']);
+                    });
+
                     it('should exclude columns that do not have a header', async () => {
                         const formatter = createFormatter({ headers: ['A'] });
                         await expect(formatRow(columnsRow, formatter)).resolves.toEqual(['A', '\na1']);
