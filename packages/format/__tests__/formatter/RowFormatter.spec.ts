@@ -181,6 +181,33 @@ describe('RowFormatter', () => {
                 });
             };
 
+            it('should match hash values by inferred header when keys move or are missing', async () => {
+                const formatter = createFormatter({ headers: true });
+                await expect(formatRow(row, formatter)).resolves.toEqual(['a,b', '\na1,b1']);
+                const reversed: RowHashArray = [
+                    ['b', 'b2'],
+                    ['a', 'a2'],
+                ];
+                await expect(formatRow(reversed, formatter)).resolves.toEqual(['\na2,b2']);
+                const sparse: RowHashArray = [
+                    ['other', 'ignored'],
+                    ['b', 'b3'],
+                ];
+                await expect(formatRow(sparse, formatter)).resolves.toEqual(['\n,b3']);
+            });
+
+            it('should keep repeated inferred keys in occurrence order', async () => {
+                const formatter = createFormatter({ headers: true });
+                const first: RowHashArray = [...row, ['a', 'a2']];
+                await expect(formatRow(first, formatter)).resolves.toEqual(['a,b,a', '\na1,b1,a2']);
+                const next: RowHashArray = [
+                    ['b', 'b2'],
+                    ['a', 'a3'],
+                    ['a', 'a4'],
+                ];
+                await expect(formatRow(next, formatter)).resolves.toEqual(['\na3,b2,a4']);
+            });
+
             it('should format a multi-dimensional array with headers true', async () => {
                 const formatter = createFormatter({ headers: true });
                 await expect(formatRow(row, formatter)).resolves.toEqual(['a,b', '\na1,b1']);

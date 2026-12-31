@@ -169,6 +169,29 @@ export class RowFormatter<I extends Row, O extends Row> {
                     return value as string;
                 });
             }
+            // Explicit headers can rename columns by position. Inferred headers
+            // identify the keys, even when a later row changes their order.
+            if (
+                this.formatterOptions.headers === null &&
+                this.headers.some((header, i) => {
+                    return header !== row[i]?.[0];
+                })
+            ) {
+                // Consume repeated keys in input order without losing earlier values.
+                const values = new Map<string, string[]>();
+                for (let i = row.length - 1; i >= 0; i -= 1) {
+                    const [key, value] = row[i] as [string, string];
+                    const entries = values.get(key);
+                    if (entries) {
+                        entries.push(value);
+                    } else {
+                        values.set(key, [value]);
+                    }
+                }
+                return this.headers.map((header): string => {
+                    return values.get(header)?.pop() ?? '';
+                });
+            }
             return this.headers.map((header, i): string => {
                 const col = row[i] as unknown as string;
                 if (col) {
