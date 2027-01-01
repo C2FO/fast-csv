@@ -22,14 +22,24 @@ export class Parser {
 
     private readonly rowParser: RowParser;
 
+    private hasCheckedForBOM = false;
+
     public constructor(parserOptions: ParserOptions) {
         this.parserOptions = parserOptions;
         this.rowParser = new RowParser(this.parserOptions);
     }
 
     public parse(line: string, hasMoreData: boolean): ParseResult {
+        // Only a BOM at the very start of the input should be removed. Later
+        // calls get the unconsumed remainder of the previous chunk, which can
+        // start with a BOM that is part of the data.
+        let lineToParse = line;
+        if (!this.hasCheckedForBOM && line) {
+            this.hasCheckedForBOM = true;
+            lineToParse = Parser.removeBOM(line);
+        }
         const scanner = new Scanner({
-            line: Parser.removeBOM(line),
+            line: lineToParse,
             parserOptions: this.parserOptions,
             hasMoreData,
         });
