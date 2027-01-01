@@ -31,4 +31,21 @@ describe('.parseString', () => {
             withHeaders.parsed,
         );
     });
+
+    it.each([{ willThisThrow: 'yes' }, 1, false, ['a,b']])('should throw synchronously for %p', (input) => {
+        expect(() => {
+            return parseString(input as unknown as string);
+        }).toThrow(TypeError);
+    });
+
+    it('should still accept a Buffer', () => {
+        return expectParsed(
+            collectData(parseString(Buffer.from(withHeaders.content) as unknown as string, { headers: true })),
+            withHeaders.parsed,
+        );
+    });
+
+    it.each([null, undefined])('should still parse %p as empty input', (input) => {
+        return expect(collectData(parseString(input as unknown as string))).resolves.toMatchObject({ rows: [] });
+    });
 });

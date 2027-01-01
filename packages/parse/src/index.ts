@@ -30,6 +30,10 @@ export const parseString = <I extends Row, O extends Row>(
     string: string,
     options?: ParserOptionsArgs,
 ): CsvParserStream<I, O> => {
+    // Readable.push reports any other type with an 'error' event nothing can listen to
+    if (string !== null && string !== undefined && typeof string !== 'string' && !ArrayBuffer.isView(string)) {
+        throw new TypeError(`parseString expected a string or Buffer, got ${typeof string}`);
+    }
     const rs = new Readable();
     rs.push(string);
     rs.push(null);
