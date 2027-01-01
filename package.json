@@ -86,7 +86,7 @@
             "nx>axios": "1.22.0",
             "nx>brace-expansion": "5.0.12",
             "nx>follow-redirects": "1.16.2",
-            "nx>minimatch": "11.0.10",
+            "nx>minimatch": "11.0.25",
             "nx>semver": "7.8.6",
             "nx>smol-toml": "1.9.1",
             "parse5-htmlparser2-tree-adapter>parse5": "8.1.1",
