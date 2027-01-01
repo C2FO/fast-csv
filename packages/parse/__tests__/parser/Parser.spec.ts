@@ -19,6 +19,15 @@ describe('Parser', () => {
         });
     });
 
+    it('should keep single CR and LF delimiters after quoted fields', () => {
+        const myParser = createParser();
+
+        expect(parse('"first"\n"second"\r"third"\r\n"fourth"', false, myParser)).toEqual({
+            line: '',
+            rows: [['first'], ['second'], ['third'], ['fourth']],
+        });
+    });
+
     describe('with \\n', () => {
         describe('unescaped data', () => {
             it('should parse a block of CSV text', () => {

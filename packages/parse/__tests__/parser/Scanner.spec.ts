@@ -52,8 +52,50 @@ describe('Scanner', () => {
             expectTokenContent(getScanner(' \r\n', true, 0).nextNonSpaceToken, '\r\n');
         });
 
+        it('should preserve single CR and LF tokens instead of skipping them as whitespace', () => {
+            expectTokenContent(getScanner(' \r', true).nextNonSpaceToken, '\r');
+            expectTokenContent(getScanner(' \n', true).nextNonSpaceToken, '\n');
+        });
+
         it('should return null if there is nothing but white space', () => {
             expect(getScanner('    \t', true, 0).nextNonSpaceToken).toBeNull();
+        });
+
+        it('should return null if the cursor is past the end of the line', () => {
+            expect(getScanner('hello', true, 6).nextNonSpaceToken).toBeNull();
+        });
+
+        it('should skip the complete ECMAScript whitespace set before a token', () => {
+            const whitespaceCharacters = [
+                '\t',
+                '\v',
+                '\f',
+                ' ',
+                '\u00a0',
+                '\u1680',
+                '\u2000',
+                '\u2001',
+                '\u2002',
+                '\u2003',
+                '\u2004',
+                '\u2005',
+                '\u2006',
+                '\u2007',
+                '\u2008',
+                '\u2009',
+                '\u200a',
+                '\u2028',
+                '\u2029',
+                '\u202f',
+                '\u205f',
+                '\u3000',
+                '\ufeff',
+            ];
+            const whitespace = whitespaceCharacters.join('');
+            const token = getScanner(`${whitespace}x`, true).nextNonSpaceToken;
+
+            expect(token?.token).toBe('x');
+            expect(token?.startCursor).toBe(whitespace.length);
         });
 
         it('should return a token the delimiter is a space token', () => {
@@ -98,6 +140,48 @@ describe('Scanner', () => {
             const scanner = getScanner('hel\r\nlo', true, 2);
             scanner.advancePastLine();
             expect(scanner.lineFromCursor).toBe('lo');
+        });
+
+        it.each(['\n', '\r', '\r\n'])('should skip consecutive lines separated by %j', (eol) => {
+            const scanner = getScanner(['#first', '#second', 'value'].join(eol), true);
+
+            scanner.advancePastLine();
+            expect(scanner.lineFromCursor).toBe(['#second', 'value'].join(eol));
+            scanner.advancePastLine();
+            expect(scanner.lineFromCursor).toBe('value');
+        });
+
+        it('should stop at the first line ending when later lines use other endings', () => {
+            const scanner = getScanner('#first\n#second\r#third\r\nvalue', true);
+
+            scanner.advancePastLine();
+            expect(scanner.lineFromCursor).toBe('#second\r#third\r\nvalue');
+            scanner.advancePastLine();
+            expect(scanner.lineFromCursor).toBe('#third\r\nvalue');
+            scanner.advancePastLine();
+            expect(scanner.lineFromCursor).toBe('value');
+        });
+
+        it('should preserve a final line when a delimiter may still arrive', () => {
+            const scanner = getScanner('hello', true);
+
+            expect(scanner.advancePastLine()).toBeNull();
+            expect(scanner.lineFromCursor).toBe('hello');
+        });
+
+        it('should preserve a nonzero cursor when the final line is incomplete', () => {
+            const scanner = getScanner('old\n#pending', true, 4);
+
+            expect(scanner.advancePastLine()).toBeNull();
+            expect(scanner.cursor).toBe(4);
+            expect(scanner.lineFromCursor).toBe('#pending');
+        });
+
+        it('should consume the final line when no more data is available', () => {
+            const scanner = getScanner('hello', false);
+
+            expect(scanner.advancePastLine()).toBe(scanner);
+            expect(scanner.hasMoreCharacters).toBe(false);
         });
     });
 

@@ -4,6 +4,15 @@ title: Benchmarks
 
 [Source in github](https://github.com/C2FO/fast-csv/tree/master/examples/benchmark)
 
+## Reproducing a comparison
+
+The figures below are historical reference measurements, not cross-machine performance targets. To measure the current parser, run the [benchmark harness](https://github.com/C2FO/fast-csv/tree/master/examples/benchmark) on Node.js 22 or later. It streams identical input chunks through each parser, alternates their run order, and reports median timings. Regular scenarios use 64 KiB chunks; comment-heavy scenarios also use a whole buffer to check scanning behavior. Compare with a published parser and verify every parsed row outside the timed runs with:
+
+```sh
+pnpm --filter @fast-csv/parse build
+pnpm --filter fast-csv-benchmarks run benchmarks -- --baseline /path/to/node_modules/@fast-csv/parse --verify-all
+```
+
 ## Quoted
 
 A csv with quoted columns.

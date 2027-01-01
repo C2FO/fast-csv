@@ -1,7 +1,6 @@
 import { ParserOptions } from '../../ParserOptions';
 import { ColumnFormatter } from './ColumnFormatter';
 import { Scanner } from '../Scanner';
-import { Token } from '../Token';
 
 export class NonQuotedColumnParser {
     private readonly parserOptions: ParserOptions;
@@ -18,15 +17,16 @@ export class NonQuotedColumnParser {
             return null;
         }
         const { parserOptions } = this;
-        const characters = [];
-        let nextToken = scanner.nextCharacterToken;
-        for (; nextToken; nextToken = scanner.nextCharacterToken) {
-            if (Token.isTokenDelimiter(nextToken, parserOptions) || Token.isTokenRowDelimiter(nextToken)) {
+        const { line, cursor, lineLength } = scanner;
+        let columnEnd = cursor;
+        while (columnEnd < lineLength) {
+            const charCode = line.charCodeAt(columnEnd);
+            if (line[columnEnd] === parserOptions.delimiter || charCode === 0x0d || charCode === 0x0a) {
                 break;
             }
-            characters.push(nextToken.token);
-            scanner.advancePastToken(nextToken);
+            columnEnd += 1;
         }
-        return this.columnFormatter.format(characters.join(''));
+        scanner.advanceTo(columnEnd);
+        return this.columnFormatter.format(line.slice(cursor, columnEnd));
     }
 }
