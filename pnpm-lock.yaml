@@ -28,7 +28,7 @@ overrides:
   lerna>pacote: 21.5.3
   lerna>semver: 7.8.6
   lerna>tar: 8.0.2
-  node-gyp>tar: 8.0.2
+  node-gyp>tar: 8.2.1
   pacote>tar: 8.0.2
   nx>axios: 1.22.0
   nx>brace-expansion: 5.0.12
@@ -7985,6 +7985,10 @@ packages:
 
   tar@8.0.2:
     resolution: {integrity: sha512-1keL/dBVXwzliTinVjILeV/qZ2K3NNVFpg4JM1h3REOUJFamSLZmzVbCJXS6mF91//NwSaCbQ0gqmNwzE+ExCA==}
+    engines: {node: '>=22'}
+
+  tar@8.2.1:
+    resolution: {integrity: sha512-UEFA/1FvBZJDftJjqng+aNGmjCOno9kKg2dpKeXDFwn08CwPCfkPOsVj1ChABiMDs/BMPvRMo11KAsKAxh+C5A==}
     engines: {node: '>=22'}
 
   terser-webpack-plugin@5.6.0:
@@ -16863,7 +16867,7 @@ snapshots:
       nopt: 9.0.0
       proc-log: 6.1.0
       semver: 7.8.6
-      tar: 8.0.2
+      tar: 8.2.1
       tinyglobby: 0.2.12
       undici: 6.29.1
       which: 6.0.1
@@ -18840,6 +18844,8 @@ snapshots:
       readable-stream: 3.6.2
 
   tar@8.0.2: {}
+
+  tar@8.2.1: {}
 
   terser-webpack-plugin@5.6.0(clean-css@5.3.3)(cssnano@6.1.2(postcss@8.5.26))(html-minifier-terser@7.2.0)(postcss@8.5.26)(webpack@5.106.2(postcss@8.5.26)):
     dependencies:
