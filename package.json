@@ -69,7 +69,7 @@
             "@tufjs/models>minimatch": "11.0.10",
             "@typescript-eslint/typescript-estree>minimatch": "11.0.10",
             "axios>follow-redirects": "1.16.2",
-            "cacache>glob": "14.0.7",
+            "cacache>glob": "15.0.14",
             "cheerio-select>css-what": "8.1.0",
             "cheerio>parse5": "8.1.1",
             "css-select>css-what": "8.1.0",
