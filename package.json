@@ -67,7 +67,7 @@
             "@npmcli/package-json>glob": "14.0.7",
             "@nx/devkit>minimatch": "11.0.10",
             "@tufjs/models>minimatch": "11.0.10",
-            "@typescript-eslint/typescript-estree>minimatch": "11.0.10",
+            "@typescript-eslint/typescript-estree>minimatch": "11.0.25",
             "axios>follow-redirects": "1.16.2",
             "cacache>glob": "14.0.7",
             "cheerio-select>css-what": "8.1.0",
