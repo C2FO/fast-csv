@@ -30,8 +30,9 @@ export const parseString = <I extends Row, O extends Row>(
     string: string,
     options?: ParserOptionsArgs,
 ): CsvParserStream<I, O> => {
+    const parserOptions = new ParserOptions(options);
     const rs = new Readable();
-    rs.push(string);
+    rs.push(string, parserOptions.encoding);
     rs.push(null);
-    return rs.pipe(new CsvParserStream(new ParserOptions(options)));
+    return rs.pipe(new CsvParserStream(parserOptions));
 };
