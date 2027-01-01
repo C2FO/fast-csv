@@ -76,7 +76,7 @@
             "hast-util-raw>parse5": "8.1.1",
             "ignore-walk>minimatch": "11.0.10",
             "jest-config>glob": "14.0.7",
-            "jest-runtime>glob": "14.0.7",
+            "jest-runtime>glob": "15.0.14",
             "lerna>js-yaml": "4.3.2",
             "lerna>pacote": "21.5.3",
             "lerna>semver": "7.8.6",
