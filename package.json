@@ -95,7 +95,7 @@
             "postcss-merge-rules>postcss-selector-parser": "7.1.8",
             "postcss-minify-selectors>postcss-selector-parser": "7.1.8",
             "postcss-unique-selectors>postcss-selector-parser": "7.1.8",
-            "serialize-javascript": "7.1.4",
+            "serialize-javascript": "7.1.6",
             "sockjs>faye-websocket": "0.12.0",
             "sockjs>websocket-driver": "0.8.3",
             "stylehacks>postcss-selector-parser": "7.1.8",
