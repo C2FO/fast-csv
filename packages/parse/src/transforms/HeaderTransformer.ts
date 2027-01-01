@@ -35,11 +35,11 @@ export class HeaderTransformer<O extends Row> {
         }
     }
 
-    public transform(row: RowArray, cb: RowValidatorCallback<O>): void {
+    public transform(row: RowArray, cb: RowValidatorCallback<O>, skipDataRow = false): void {
         if (!this.shouldMapRow(row)) {
             return cb(null, { row: null, isValid: true });
         }
-        return cb(null, this.processRow(row));
+        return cb(null, this.processRow(row, skipDataRow));
     }
 
     private shouldMapRow(row: Row): boolean {
@@ -65,13 +65,13 @@ export class HeaderTransformer<O extends Row> {
         return true;
     }
 
-    private processRow(row: RowArray<string>): RowValidationResult<O> {
+    private processRow(row: RowArray<string>, skipDataRow: boolean): RowValidationResult<O> {
         if (!this.headers) {
             return { row: row as O, isValid: true };
         }
         const { parserOptions } = this;
         if (!parserOptions.discardUnmappedColumns && row.length > this.headersLength) {
-            if (!parserOptions.strictColumnHandling) {
+            if (!parserOptions.strictColumnHandling && !skipDataRow) {
                 throw new Error(
                     `Unexpected Error: column header mismatch expected: ${this.headersLength} columns got: ${row.length}`,
                 );

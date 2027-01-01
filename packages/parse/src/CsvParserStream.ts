@@ -213,7 +213,7 @@ export class CsvParserStream<I extends Row, O extends Row> extends Transform {
 
     private transformRow(parsedRow: RowArray, cb: RowValidatorCallback<O>): void {
         try {
-            this.headerTransformer.transform(parsedRow, (err, withHeaders): void => {
+            const onHeaders: RowValidatorCallback<I> = (err, withHeaders): void => {
                 if (err) {
                     return cb(err);
                 }
@@ -238,7 +238,8 @@ export class CsvParserStream<I extends Row, O extends Row> extends Transform {
                 this.rowCount -= 1;
                 this.parsedRowCount -= 1;
                 return cb(null, { row: null, isValid: true });
-            });
+            };
+            this.headerTransformer.transform(parsedRow, onHeaders, !this.shouldEmitRows);
         } catch (e) {
             cb(e);
         }
