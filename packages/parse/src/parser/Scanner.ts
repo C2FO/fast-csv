@@ -77,7 +77,12 @@ export class Scanner {
             this.cursor = this.lineLength;
             return this;
         }
-        this.cursor += (match.index || 0) + match[0].length;
+        const nextCursor = this.cursor + match.index + match[0].length;
+        // Keep the comment until we know whether the next chunk starts with LF.
+        if (this.hasMoreData && match[0] === '\r' && nextCursor === this.lineLength) {
+            return null;
+        }
+        this.cursor = nextCursor;
         return this;
     }
 
