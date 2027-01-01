@@ -5,10 +5,10 @@ version: 'v0.0.3'
 workflows:
     '.github/workflows/dependency-review.yml':
         - 'actions/checkout@v7.0.1'
-        - 'actions/dependency-review-action@v5.0.0'
+        - 'actions/dependency-review-action@v5.0.1'
     '.github/workflows/jactionlint.yml':
         - 'actions/checkout@v7.0.1'
-        - 'jdx/jactionlint@v2.6.0'
+        - 'jdx/arbitre@v2.6.0'
     '.github/workflows/publish-npm.yml':
         - 'actions/checkout@v7.0.1'
         - 'actions/setup-node@v7.0.0'
@@ -28,9 +28,9 @@ dependencies:
         commit: 'sha1-3d3c42e5aac5ba805825da76410c181273ba90b1'
         owner_id: 44036562
         repo_id: 197814629
-    'actions/dependency-review-action@v5.0.0':
-        ref: 'v5.0.0'
-        commit: 'sha1-a1d282b36b6f3519aa1f3fc636f609c47dddb294'
+    'actions/dependency-review-action@v5.0.1':
+        ref: 'v5.0.1'
+        commit: 'sha1-bbc44d14a204704ccc493733616cd1e93a0321ec'
         owner_id: 44036562
         repo_id: 476372928
     'actions/setup-node@v7.0.0':
@@ -53,7 +53,7 @@ dependencies:
         commit: 'sha1-9b3254085494b55a0f7c4c2b3d2d52cc712ce370'
         owner_id: 9919
         repo_id: 259445878
-    'jdx/jactionlint@v2.6.0':
+    'jdx/arbitre@v2.6.0':
         ref: 'v2.6.0'
         commit: 'sha1-72c00452809bcca05b8bc12acdcf15dd7a9c1c5e'
         owner_id: 216188
