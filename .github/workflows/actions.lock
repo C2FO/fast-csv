@@ -8,14 +8,14 @@ workflows:
         - 'actions/dependency-review-action@v5.0.0'
     '.github/workflows/jactionlint.yml':
         - 'actions/checkout@v7.0.1'
-        - 'jdx/jactionlint@v2.6.0'
+        - 'jdx/arbitre@v2.6.0'
     '.github/workflows/publish-npm.yml':
         - 'actions/checkout@v7.0.1'
         - 'actions/setup-node@v7.0.0'
         - 'pnpm/action-setup@v6.0.10'
     '.github/workflows/scorecard.yml':
         - 'actions/checkout@v7.0.1'
-        - 'github/codeql-action@v4.39.1'
+        - 'github/codeql-action@v4.39.7'
         - 'ossf/scorecard-action@v2.5.0'
     '.github/workflows/test.yml':
         - 'actions/checkout@v7.0.1'
@@ -48,12 +48,12 @@ dependencies:
         commit: 'sha1-2892aa5e19bbd11bc0cff5427e3b750a04d9e3c2'
         owner_id: 9919
         repo_id: 259445878
-    'github/codeql-action@v4.39.1':
-        ref: 'v4.39.1'
-        commit: 'sha1-9b3254085494b55a0f7c4c2b3d2d52cc712ce370'
+    'github/codeql-action@v4.39.7':
+        ref: 'v4.39.7'
+        commit: 'sha1-536ab0cf61cdc964bbc218ac93b5274e7c297b2c'
         owner_id: 9919
         repo_id: 259445878
-    'jdx/jactionlint@v2.6.0':
+    'jdx/arbitre@v2.6.0':
         ref: 'v2.6.0'
         commit: 'sha1-72c00452809bcca05b8bc12acdcf15dd7a9c1c5e'
         owner_id: 216188
