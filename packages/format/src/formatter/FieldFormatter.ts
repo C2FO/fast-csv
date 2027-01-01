@@ -45,7 +45,7 @@ export class FieldFormatter<I extends Row, O extends Row> {
             return quoteConfig[fieldIndex];
         }
         if (this._headers !== null) {
-            return quoteConfig[this._headers[fieldIndex]];
+            return quoteConfig[this._headers[fieldIndex]] === true;
         }
         return false;
     }

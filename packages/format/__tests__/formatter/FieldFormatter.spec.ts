@@ -151,6 +151,18 @@ describe('FieldFormatter', () => {
                 expect(formatter.format('col', 0, false)).toBe('col');
             });
 
+            it('does not treat inherited methods as quote flags for headers or data', () => {
+                const formatter = createFormatter({
+                    headers: ['constructor', 'toString'],
+                    quoteHeaders: { toString: true },
+                    quoteColumns: { constructor: true },
+                });
+                expect(formatter.format('constructor', 0, true)).toBe('constructor');
+                expect(formatter.format('toString', 1, true)).toBe('"toString"');
+                expect(formatter.format('a', 0, false)).toBe('"a"');
+                expect(formatter.format('b', 1, false)).toBe('b');
+            });
+
             it('should not quote the header if quoteColumns is an object and quoteColumns object does not contain the header', () => {
                 const formatter = createFormatter({ quoteColumns: { header2: true }, headers: ['header'] });
                 expect(formatter.format('col', 0, false)).toBe('col');
