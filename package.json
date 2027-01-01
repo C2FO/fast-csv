@@ -80,7 +80,7 @@
             "lerna>js-yaml": "4.3.2",
             "lerna>pacote": "21.5.3",
             "lerna>semver": "7.8.6",
-            "lerna>tar": "8.0.2",
+            "lerna>tar": "8.2.1",
             "node-gyp>tar": "8.0.2",
             "pacote>tar": "8.0.2",
             "nx>axios": "1.22.0",
