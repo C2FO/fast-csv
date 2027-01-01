@@ -24,7 +24,7 @@ overrides:
   ignore-walk>minimatch: 11.0.10
   jest-config>glob: 14.0.7
   jest-runtime>glob: 14.0.7
-  lerna>js-yaml: 4.3.2
+  lerna>js-yaml: 4.3.3
   lerna>pacote: 21.5.3
   lerna>semver: 7.8.6
   lerna>tar: 8.0.2
@@ -5688,6 +5688,10 @@ packages:
 
   js-yaml@4.3.2:
     resolution: {integrity: sha512-SFNOvSJ+Dgf/9An904Yx+CgSlIPCkIpao4qo51lpee25TIRejdH3rhR4EZMGoNx3/TP3O+wzWuiTFl4sqbltzA==}
+    hasBin: true
+
+  js-yaml@4.3.3:
+    resolution: {integrity: sha512-Ba8qCsNXxvfnGJyExbqwstn5IFwq8XC2HkzWmJasttDy0B+wDPhZ6CfwcSpSUcgjChic8VBPQG0yumFhofT0rQ==}
     hasBin: true
 
   jsesc@3.1.0:
@@ -13703,7 +13707,7 @@ snapshots:
     dependencies:
       env-paths: 2.2.1
       import-fresh: 3.3.1
-      js-yaml: 4.3.2
+      js-yaml: 4.3.3
       parse-json: 5.2.0
     optionalDependencies:
       typescript: 5.9.3
@@ -15875,6 +15879,10 @@ snapshots:
     dependencies:
       argparse: 2.0.1
 
+  js-yaml@4.3.3:
+    dependencies:
+      argparse: 2.0.1
+
   jsesc@3.1.0: {}
 
   json-buffer@3.0.1: {}
@@ -15968,7 +15976,7 @@ snapshots:
       inquirer: 12.9.6(@types/node@24.19.5)
       is-ci: 3.0.1
       jest-diff: 30.5.2
-      js-yaml: 4.3.2
+      js-yaml: 4.3.3
       libnpmaccess: 10.0.3
       libnpmpublish: 11.1.2
       load-json-file: 6.2.0
