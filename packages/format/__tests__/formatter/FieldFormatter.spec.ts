@@ -88,6 +88,13 @@ describe('FieldFormatter', () => {
                 expect(formatter.format('|', 0, false)).toBe('"|"');
             });
 
+            it('should treat a quote character with RegExp meaning literally', () => {
+                expect(createFormatter({ quote: '|' }).format('a|b', 0, false)).toBe('|a||b|');
+                expect(createFormatter({ quote: '+' }).format('a+b', 0, false)).toBe('+a++b+');
+                expect(createFormatter({ quote: '$' }).format('a$b', 0, false)).toBe('$a$$b$');
+                expect(createFormatter({ quote: '.' }).format('a.b', 0, false)).toBe('.a..b.');
+            });
+
             it('should only quote the complete multi-character row delimiter', () => {
                 const formatter = createFormatter({ rowDelimiter: '||' });
                 expect(formatter.format('a|b', 0, false)).toBe('a|b');

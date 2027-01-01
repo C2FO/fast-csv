@@ -22,7 +22,7 @@ export class FieldFormatter<I extends Row, O extends Row> {
         if (formatterOptions.headers !== null) {
             this.headers = formatterOptions.headers;
         }
-        this.REPLACE_REGEXP = new RegExp(formatterOptions.quote, 'g');
+        this.REPLACE_REGEXP = new RegExp(escapeRegExp(formatterOptions.quote), 'g');
         const escapePattern = [formatterOptions.delimiter, formatterOptions.rowDelimiter, '\r', '\n']
             .filter((value) => {
                 return value.length > 0;
@@ -69,7 +69,8 @@ export class FieldFormatter<I extends Row, O extends Row> {
             preparedField = preparedField.split(escape).join(escape + escape);
         }
         if (preparedField.indexOf(quote) !== -1) {
-            return this.quoteField(preparedField.replace(this.REPLACE_REGEXP, formatterOptions.escapedQuote));
+            // Use a replacer function so `$` sequences in escapedQuote are inserted literally.
+            return this.quoteField(preparedField.replace(this.REPLACE_REGEXP, () => formatterOptions.escapedQuote));
         }
         if (hasEscape || this.ESCAPE_REGEXP.test(preparedField) || this.shouldQuote(fieldIndex, isHeader)) {
             return this.quoteField(preparedField);
