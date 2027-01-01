@@ -96,16 +96,21 @@ export class RowFormatter<I extends Row, O extends Row> {
                 return cb(null);
             }
             const rows = [];
-            if (transformedRow) {
-                const { shouldFormatColumns, headers } = this.checkHeaders(transformedRow);
-                if (this.shouldWriteHeaders && headers && !this.hasWrittenHeaders) {
-                    rows.push(this.formatColumns(headers, true));
-                    this.hasWrittenHeaders = true;
+            // An async transform may finish after the stream's _transform has returned.
+            try {
+                if (transformedRow) {
+                    const { shouldFormatColumns, headers } = this.checkHeaders(transformedRow);
+                    if (this.shouldWriteHeaders && headers && !this.hasWrittenHeaders) {
+                        rows.push(this.formatColumns(headers, true));
+                        this.hasWrittenHeaders = true;
+                    }
+                    if (shouldFormatColumns) {
+                        const columns = this.gatherColumns(transformedRow);
+                        rows.push(this.formatColumns(columns, false));
+                    }
                 }
-                if (shouldFormatColumns) {
-                    const columns = this.gatherColumns(transformedRow);
-                    rows.push(this.formatColumns(columns, false));
-                }
+            } catch (e) {
+                return cb(e);
             }
             return cb(null, rows);
         });

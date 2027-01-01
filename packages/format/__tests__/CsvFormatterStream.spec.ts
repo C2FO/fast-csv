@@ -4,6 +4,7 @@ import {
     RowArray,
     RowMap,
     RowHashArray,
+    RowTransformCallback,
     CsvFormatterStream,
     FormatterOptions,
 } from '../src';
@@ -113,6 +114,23 @@ describe('CsvFormatterStream', () => {
                 },
             );
             await expect(pipeToRecordingStream(formatter, objectRows)).resolves.toEqual(['A,B', '\na1,b1', '\na2,b2']);
+        });
+
+        it('should emit errors when formatting a row returned by an asynchronous transform', async () => {
+            const error = new Error('Cannot read field');
+            const row = {
+                get name(): string {
+                    throw error;
+                },
+            };
+            const formatter = new CsvFormatterStream(new FormatterOptions({ headers: ['name'] })).transform(
+                (input: Row, cb: RowTransformCallback<Row>) => {
+                    setImmediate(() => {
+                        cb(null, input);
+                    });
+                },
+            );
+            await expect(pipeToRecordingStream(formatter, [row])).rejects.toBe(error);
         });
 
         it('should error if the transform fails', async () => {
