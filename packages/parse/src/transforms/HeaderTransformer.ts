@@ -97,7 +97,7 @@ export class HeaderTransformer<O extends Row> {
         const { headers, headersLength } = this;
         for (let i = 0; i < headersLength; i += 1) {
             const header = (headers as string[])[i];
-            if (header !== undefined) {
+            if (header !== undefined && header !== null) {
                 const val = row[i];
 
                 if (val === undefined) {

@@ -54,6 +54,32 @@ describe('HeaderTransformer', () => {
             });
         });
 
+        it('should skip columns with a null header', async () => {
+            const row = ['a', 'b', 'c'];
+            const transformer = createHeaderTransformer({ headers: ['header1', null, 'header2'] });
+            await expect(transform(row, transformer)).resolves.toEqual({
+                row: { header1: 'a', header2: 'c' },
+                isValid: true,
+            });
+        });
+
+        it('should skip columns whose header transform returns null', async () => {
+            const row1 = ['a', 'b', 'c'];
+            const row2 = ['1', '2', '3'];
+            const transformer = createHeaderTransformer({
+                headers: (headers) => {
+                    return headers.map((h) => {
+                        return h === 'b' ? null : h;
+                    });
+                },
+            });
+            await expect(transform(row1, transformer)).resolves.toEqual({ row: null, isValid: true });
+            await expect(transform(row2, transformer)).resolves.toEqual({
+                row: { a: '1', c: '3' },
+                isValid: true,
+            });
+        });
+
         it('should skip the first row if renameHeaders is true and headers is an array', async () => {
             const row1 = ['origHeader1', 'origHeader2'];
             const row2 = ['a', 'b'];
