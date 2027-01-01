@@ -100,7 +100,7 @@
             "sockjs>websocket-driver": "0.8.3",
             "stylehacks>postcss-selector-parser": "7.1.8",
             "svgo>css-what": "8.1.0",
-            "test-exclude>glob": "14.0.7",
+            "test-exclude>glob": "15.0.14",
             "test-exclude>minimatch": "11.0.10",
             "uuid": "14.0.2"
         }
