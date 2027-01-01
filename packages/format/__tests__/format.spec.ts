@@ -15,6 +15,20 @@ import {
 import { arrayRows, multiDimensionalRows, objectRows, RecordingStream } from './__fixtures__';
 
 describe('.writeToString', () => {
+    it('should reject with the original transform error after a successful row', async () => {
+        const error = new Error('invalid second row');
+        await expect(
+            writeToString(objectRows, {
+                transform(row: RowMap<string>) {
+                    if (row.a === 'a2') {
+                        throw error;
+                    }
+                    return row;
+                },
+            }),
+        ).rejects.toBe(error);
+    });
+
     it('should write an array of arrays', () => {
         return expect(writeToString(arrayRows, { headers: true })).resolves.toBe('a,b\na1,b1\na2,b2');
     });
@@ -119,6 +133,19 @@ describe('.writeToString', () => {
 });
 
 describe('.writeToBuffer', () => {
+    it('should reject with the original asynchronous transform error', async () => {
+        const error = new Error('invalid row');
+        await expect(
+            writeToBuffer(objectRows, {
+                transform(_row, cb) {
+                    setImmediate(() => {
+                        cb(error);
+                    });
+                },
+            }),
+        ).rejects.toBe(error);
+    });
+
     it('should write an array of arrays', () => {
         return expect(writeToBuffer(arrayRows, { headers: true })).resolves.toEqual(Buffer.from('a,b\na1,b1\na2,b2'));
     });
@@ -431,6 +458,24 @@ describe('.writeToPath', () => {
 });
 
 describe('format.write', () => {
+    it('should emit a transform error only once', async () => {
+        const error = new Error('invalid row');
+        const onError = jest.fn();
+        const stream = write(objectRows, {
+            transform(_row, cb) {
+                cb(error);
+            },
+        });
+        stream.on('error', onError);
+        await new Promise<void>((resolve) => {
+            stream.on('close', () => {
+                setImmediate(resolve);
+            });
+        });
+        expect(onError).toHaveBeenCalledTimes(1);
+        expect(onError).toHaveBeenCalledWith(error);
+    });
+
     const writeToRecordingStream = (rows: Row[], options = {}) => {
         return new Promise((res, rej) => {
             const rs = new RecordingStream();

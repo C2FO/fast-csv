@@ -228,6 +228,7 @@ a2,b2
 `writeToString(arr[, options]): Promise<string>`
 
 Formats the rows and returns a `Promise` that will resolve with the CSV content as a `string`.
+If a row transform throws or calls its callback with an error, the promise rejects with that error.
 
 <Tabs
   defaultValue="ts"
@@ -281,6 +282,7 @@ a2,b2
 `writeToBuffer(arr[, options]): Promise<Buffer>`
 
 Formats the rows and returns a `Promise` that will resolve with the CSV content as a `Buffer`.
+If a row transform throws or calls its callback with an error, the promise rejects with that error.
 
 <Tabs
   defaultValue="ts"
