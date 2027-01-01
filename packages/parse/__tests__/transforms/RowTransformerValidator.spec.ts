@@ -92,6 +92,54 @@ describe('RowTransformerValidator', () => {
                 };
                 await expect(transformAndValidate(row, transformer)).rejects.toThrow('Expected error');
             });
+
+            it('should pass synchronous throws from an async transform to the callback', () => {
+                const row = ['a', 'b'];
+                const expectedError = new Error('Async transform sync error');
+                const transformer = createRowTransformerValidator<RowArray, RowArray>();
+                // eslint-disable-next-line @typescript-eslint/no-unused-vars
+                transformer.rowTransform = (r: Row, cb) => {
+                    throw expectedError;
+                };
+                const cb = jest.fn();
+                transformer.transformAndValidate(row, cb);
+                expect(cb).toHaveBeenCalledTimes(1);
+                expect(cb).toHaveBeenCalledWith(expectedError);
+            });
+
+            it('should ignore a late callback after an async transform throws synchronously', async () => {
+                const row = ['a', 'b'];
+                const expectedError = new Error('Async transform sync error');
+                const transformer = createRowTransformerValidator<RowArray, RowArray>();
+                transformer.rowTransform = (r: RowArray, next) => {
+                    setImmediate(() => {
+                        next(new Error('Late async transform error'));
+                    });
+                    throw expectedError;
+                };
+                const cb = jest.fn();
+                transformer.transformAndValidate(row, cb);
+                await new Promise((resolve) => {
+                    setImmediate(resolve);
+                });
+                expect(cb).toHaveBeenCalledTimes(1);
+                expect(cb).toHaveBeenCalledWith(expectedError);
+            });
+
+            it('should rethrow errors thrown by the downstream callback after an async transform invokes it', () => {
+                const row = ['a', 'b'];
+                const transformer = createRowTransformerValidator<RowArray, RowArray>();
+                transformer.rowTransform = (r: RowArray, cb) => {
+                    cb(null, r);
+                };
+                const cb = jest.fn(() => {
+                    throw new Error('Downstream error');
+                });
+                expect(() => {
+                    transformer.transformAndValidate(row, cb);
+                }).toThrow('Downstream error');
+                expect(cb).toHaveBeenCalledTimes(1);
+            });
         });
 
         describe('#rowValidator', () => {
@@ -166,6 +214,113 @@ describe('RowTransformerValidator', () => {
                     });
                 };
                 await expect(transformAndValidate(row, transformer)).rejects.toThrow('Expected error');
+            });
+
+            it('should pass synchronous validator throws to the callback instead of throwing synchronously', () => {
+                const row = ['a', 'b'];
+                const expectedError = new Error('Sync validator error');
+                const transformer = createRowTransformerValidator();
+                // eslint-disable-next-line @typescript-eslint/no-unused-vars
+                transformer.rowValidator = (r: Row) => {
+                    throw expectedError;
+                };
+                const cb = jest.fn();
+                transformer.transformAndValidate(row, cb);
+                expect(cb).toHaveBeenCalledTimes(1);
+                expect(cb).toHaveBeenCalledWith(expectedError);
+            });
+
+            it('should pass synchronous throws from an async validator to the callback', () => {
+                const row = ['a', 'b'];
+                const expectedError = new Error('Async validator sync error');
+                const transformer = createRowTransformerValidator();
+                // eslint-disable-next-line @typescript-eslint/no-unused-vars
+                transformer.rowValidator = (r: Row, cb) => {
+                    throw expectedError;
+                };
+                const cb = jest.fn();
+                transformer.transformAndValidate(row, cb);
+                expect(cb).toHaveBeenCalledTimes(1);
+                expect(cb).toHaveBeenCalledWith(expectedError);
+            });
+
+            it('should ignore a late callback after an async validator throws synchronously', async () => {
+                const row = ['a', 'b'];
+                const expectedError = new Error('Async validator sync error');
+                const transformer = createRowTransformerValidator();
+                transformer.rowValidator = (r: Row, next) => {
+                    setImmediate(() => {
+                        next(new Error('Late async validator error'));
+                    });
+                    throw expectedError;
+                };
+                const cb = jest.fn();
+                transformer.transformAndValidate(row, cb);
+                await new Promise((resolve) => {
+                    setImmediate(resolve);
+                });
+                expect(cb).toHaveBeenCalledTimes(1);
+                expect(cb).toHaveBeenCalledWith(expectedError);
+            });
+
+            it('should pass sync validator throws after an async transform to the callback', async () => {
+                const row = ['a', 'b'];
+                const transformer = createRowTransformerValidator<RowArray, RowArray>();
+                transformer.rowTransform = (r: RowArray, cb) => {
+                    setImmediate(() => {
+                        cb(null, r);
+                    });
+                };
+                // eslint-disable-next-line @typescript-eslint/no-unused-vars
+                transformer.rowValidator = (r: Row) => {
+                    throw new Error('Validator after async transform');
+                };
+                await expect(transformAndValidate(row, transformer)).rejects.toThrow('Validator after async transform');
+            });
+
+            it('should pass async validator sync throws after an async transform to the callback', async () => {
+                const row = ['a', 'b'];
+                const transformer = createRowTransformerValidator<RowArray, RowArray>();
+                transformer.rowTransform = (r: RowArray, cb) => {
+                    setImmediate(() => {
+                        cb(null, r);
+                    });
+                };
+                // eslint-disable-next-line @typescript-eslint/no-unused-vars
+                transformer.rowValidator = (r: Row, cb) => {
+                    throw new Error('Async validator after async transform');
+                };
+                await expect(transformAndValidate(row, transformer)).rejects.toThrow(
+                    'Async validator after async transform',
+                );
+            });
+
+            it('should rethrow errors thrown by the downstream callback after a validator invokes it', () => {
+                const row = ['a', 'b'];
+                const syncTransformer = createRowTransformerValidator();
+                // eslint-disable-next-line @typescript-eslint/no-unused-vars
+                syncTransformer.rowValidator = (r: Row) => {
+                    return true;
+                };
+                const syncCb = jest.fn(() => {
+                    throw new Error('Downstream sync validator error');
+                });
+                expect(() => {
+                    syncTransformer.transformAndValidate(row, syncCb);
+                }).toThrow('Downstream sync validator error');
+                expect(syncCb).toHaveBeenCalledTimes(1);
+
+                const asyncTransformer = createRowTransformerValidator();
+                asyncTransformer.rowValidator = (r: Row, cb) => {
+                    cb(null, true);
+                };
+                const asyncCb = jest.fn(() => {
+                    throw new Error('Downstream async validator error');
+                });
+                expect(() => {
+                    asyncTransformer.transformAndValidate(row, asyncCb);
+                }).toThrow('Downstream async validator error');
+                expect(asyncCb).toHaveBeenCalledTimes(1);
             });
         });
     });
