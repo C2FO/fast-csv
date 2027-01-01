@@ -68,7 +68,7 @@
             "@nx/devkit>minimatch": "11.0.10",
             "@tufjs/models>minimatch": "11.0.10",
             "@typescript-eslint/typescript-estree>minimatch": "11.0.10",
-            "axios>follow-redirects": "1.16.2",
+            "axios>follow-redirects": "1.16.3",
             "cacache>glob": "14.0.7",
             "cheerio-select>css-what": "8.1.0",
             "cheerio>parse5": "8.1.1",
