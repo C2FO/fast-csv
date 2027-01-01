@@ -65,7 +65,7 @@
             "@npmcli/map-workspaces>glob": "14.0.7",
             "@npmcli/map-workspaces>minimatch": "11.0.10",
             "@npmcli/package-json>glob": "14.0.7",
-            "@nx/devkit>minimatch": "11.0.10",
+            "@nx/devkit>minimatch": "11.0.25",
             "@tufjs/models>minimatch": "11.0.10",
             "@typescript-eslint/typescript-estree>minimatch": "11.0.10",
             "axios>follow-redirects": "1.16.2",
